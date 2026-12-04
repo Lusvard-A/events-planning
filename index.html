@@ -16,7 +16,6 @@
       --burgundy: #6E2233;
       --burgundy-dark: #541725;
       --gold: #B5873F;
-      --gold-soft: rgba(181, 135, 63, 0.14);
       --border: #E5DCD0;
       --border-gold: #D5C2A5;
       --shadow-soft: 0 14px 32px -18px rgba(27, 21, 20, 0.16);
@@ -152,7 +151,7 @@
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.2rem;
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--taupe);
@@ -172,7 +171,7 @@
       border-bottom-color: var(--gold);
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 900px) {
       .desktop-nav {
         display: flex;
       }
@@ -283,7 +282,7 @@
       cursor: pointer;
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 900px) {
       .mobile-menu-btn,
       #mobileDrawer {
         display: none !important;
@@ -366,10 +365,12 @@
         gap: 2.25rem;
       }
       .hero-copy {
-        grid-column: span 7 / span 7;
+        grid-column: span 6 / span 6;
+        min-width: 0;
       }
       .hero-visual {
-        grid-column: span 5 / span 5;
+        grid-column: span 6 / span 6;
+        min-width: 0;
       }
     }
 
@@ -398,51 +399,9 @@
       flex-shrink: 0;
     }
 
-    .hero-headline-row {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 0.9rem;
-    }
-
-    @media (min-width: 640px) {
-      .hero-headline-row {
-        flex-direction: row;
-        align-items: center;
-        gap: 1.25rem;
-      }
-    }
-
-    .inline-hero-video-box {
-      position: relative;
-      width: 100%;
-      max-width: 220px;
-      aspect-ratio: 16 / 10;
-      border-radius: 1rem;
-      overflow: hidden;
-      background-color: var(--charcoal);
-      border: 1px solid var(--border-gold);
-      box-shadow: var(--shadow-soft);
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 640px) {
-      .inline-hero-video-box {
-        width: 184px;
-      }
-    }
-
-    .inline-hero-video-box video,
-    .inline-hero-video-box canvas {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .hero-h1 {
-      margin: 0;
-      font-size: 2.15rem;
+      margin: 0.9rem 0 0;
+      font-size: 2.25rem;
       font-weight: 600;
       line-height: 1.12;
       letter-spacing: -0.015em;
@@ -452,13 +411,13 @@
 
     @media (min-width: 640px) {
       .hero-h1 {
-        font-size: 2.65rem;
+        font-size: 2.85rem;
       }
     }
 
     @media (min-width: 1024px) {
       .hero-h1 {
-        font-size: 2.95rem;
+        font-size: 3.1rem;
       }
     }
 
@@ -489,7 +448,7 @@
 
     .stat-box {
       min-width: 0;
-      padding: 0.5rem 0.6rem;
+      padding: 0.55rem 0.65rem;
       border-radius: 0.85rem;
       background-color: var(--silk);
       border: 1px solid var(--border);
@@ -527,15 +486,17 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .hero-showcase-img {
+    .hero-showcase-media {
+      position: relative;
       border-radius: 1rem;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
-      background-color: var(--silk-dark);
+      aspect-ratio: 16 / 10;
+      background-color: var(--charcoal);
       border: 1px solid var(--border-gold);
     }
 
-    .hero-showcase-img img {
+    .hero-showcase-media video,
+    .hero-showcase-media canvas {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1010,6 +971,7 @@
       padding: 0.55rem 0.75rem;
       cursor: pointer;
       line-height: 1.35;
+      overflow-wrap: break-word;
     }
 
     .addon-chip input {
@@ -1200,24 +1162,9 @@
             <span id="heroBadge">Bespoke Event Architecture &amp; Production</span>
           </span>
 
-          <div class="hero-headline-row">
-            <div class="inline-hero-video-box">
-              <video
-                id="introVideo"
-                src="128905-742901848_medium.mp4"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-              ></video>
-              <canvas id="introFallbackCanvas" width="368" height="230" class="hidden"></canvas>
-            </div>
-
-            <h1 id="heroTitle" class="font-display hero-h1">
-              Timeless Celebrations Crafted with Quiet Grandeur
-            </h1>
-          </div>
+          <h1 id="heroTitle" class="font-display hero-h1">
+            Timeless Celebrations Crafted with Quiet Grandeur
+          </h1>
 
           <p id="heroSubtitle" class="hero-sub">
             From intimate engagement proposals and christenings to grand weddings, milestone anniversaries, and executive galas, Atelier Vespera orchestrates every spatial, floral, lighting, and hospitality detail.
@@ -1237,12 +1184,17 @@
 
         <div class="hero-visual">
           <div class="hero-frame">
-            <div class="hero-showcase-img">
-              <img
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=950&q=80"
-                onerror="this.src='https://placehold.co/900x675/FAF7F2/6E2233?text=Atelier+Vespera'"
-                alt="Candlelit luxury reception setting designed by Atelier Vespera"
-              />
+            <div class="hero-showcase-media">
+              <video
+                id="introVideo"
+                src="128905-742901848_medium.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+              <canvas id="introFallbackCanvas" width="800" height="500" class="hidden"></canvas>
             </div>
 
             <div class="hero-video-bar">
@@ -1493,6 +1445,11 @@
         <img id="galleryModalImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
       <p id="galleryModalCaption" style="margin:0;font-size:0.875rem;line-height:1.6;color:var(--taupe);"></p>
+      <div style="display:flex;justify-content:flex-end;gap:0.65rem;padding-top:0.25rem;">
+        <button type="button" id="galleryModalBookBtn" class="btn-primary">
+          <span id="galleryModalBookLabel">Inquire About This Style</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1561,7 +1518,7 @@
         },
         captions: {
           en: 'Layered taper candlelight, architectural florals, and balanced seating flow.',
-          hy: 'Նրբաճաշակ լուսավորություն, ծաղկային ճարտարապետություն և հյուրերի հարմարավետ դասավորություն։',
+          hy: 'Ջերմ մոմալույս, ծաղկային ձևավորում և հյուրերի հարմարավետ դասավորություն։',
           ru: 'Тёплый свет свечей, цветочная архитектура и продуманная рассадка гостей.'
         }
       },
@@ -1570,7 +1527,7 @@
         fallback: 'https://placehold.co/1200x675/FAF7F2/6E2233?text=Intimate+Proposal+%26+Milestones',
         titles: {
           en: 'Intimate Proposals & Family Milestones',
-          hy: 'Նշանադրության Առաջարկներ և Ընտանեկան Տոներ',
+          hy: 'Առաջարկներ և Ընտանեկան Տոներ',
           ru: 'Предложения и Семейные Торжества'
         },
         captions: {
@@ -1605,14 +1562,14 @@
       {
         category: 'proposals',
         url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
-        titles: { en: 'Golden Hour Proposal Setting', hy: 'Մայրամուտի Նշանադրության Ձևավորում', ru: 'Постановка Предложения на Закате' },
+        titles: { en: 'Golden Hour Proposal Setting', hy: 'Մայրամուտի Առաջարկի Ձևավորում', ru: 'Постановка Предложения на Закате' },
         captions: { en: 'Intimate floral arch and quiet sunset styling.', hy: 'Առանձնացված ծաղկային կամար և մայրամուտի ջերմ միջավայր։', ru: 'Камерная цветочная арка и закатный свет.' }
       },
       {
         category: 'christenings',
         url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
-        titles: { en: 'Daylight Christening Table', hy: 'Ցերեկային Կնունքի Տոնական Սեղան', ru: 'Дневной Стол на Крестины' },
-        captions: { en: 'Soft ivory linens, ceramics, and organic botanicals.', hy: 'Փղոսկրագույն սփռոցներ, կերամիկա և բնական կանաչեղեն։', ru: 'Светлый текстиль, керамика и живая зелень.' }
+        titles: { en: 'Daylight Christening Table', hy: 'Ցերեկային Կնունքի Սեղան', ru: 'Дневной Стол на Крестины' },
+        captions: { en: 'Soft ivory linens, ceramics, and organic botanicals.', hy: 'Նուրբ սփռոցներ, կերամիկա և բնական կանաչեղեն։', ru: 'Светлый текстиль, керамика и живая зелень.' }
       },
       {
         category: 'anniversaries',
@@ -1623,7 +1580,7 @@
       {
         category: 'galas',
         url: 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=80',
-        titles: { en: 'Evening Gala Lounge & Stage', hy: 'Երեկոյան Գալա Սրահ և Բեմ', ru: 'Вечерний Гала-Зал и Сцена' },
+        titles: { en: 'Evening Gala Lounge & Stage', hy: 'Երեկոյան Գալա Սրահ', ru: 'Вечерний Гала-Зал и Сцена' },
         captions: { en: 'Structured guest flow, warm accents, and hospitality direction.', hy: 'Հստակ կազմակերպված հոսք, նրբաճաշակ շեշտադրումներ և համակարգում։', ru: 'Продуманная логистика гостей и вечерняя атмосфера.' }
       },
       {
@@ -1656,7 +1613,7 @@
           { num: '5', lbl: 'Signature Formats' },
           { num: '3', lbl: 'Production Tiers' }
         ],
-        heroVideoTitle: 'Short Intro Reel · 128905-742901848_medium.mp4',
+        heroVideoTitle: 'Intro Reel · 128905-742901848_medium.mp4',
         heroVideoSub: 'Weddings · Proposals · Christenings · Galas',
         pauseLabel: 'Pause',
         playLabel: 'Play',
@@ -1756,17 +1713,21 @@
         bookingModalTag: 'Private Consultation',
         bookingModalTitle: 'Book a Discovery Call',
         bookNameLabel: 'Your Name',
+        bookNamePlaceholder: 'Ani Hakobyan',
         bookPhoneLabel: 'Phone or Telegram',
+        bookPhonePlaceholder: '+374 91 000 000',
         bookDateLabel: 'Target Month / Date',
+        bookDatePlaceholder: 'September 2027',
         bookEventLabel: 'Celebration Type',
         bookTierLabel: 'Preferred Tier',
         bookNotesLabel: 'Notes & Estimate Reference',
+        bookNotesPlaceholder: 'Share guest count, venue ideas, or vision...',
         bookingSubmitBtn: 'Send Consultation Request',
         bookingConfirmedMsg: 'Thank you. Your consultation request has been prepared for our concierge team.'
       },
 
       hy: {
-        pageTitle: 'Atelier Vespera — Բարձրակարգ Միջոցառումների Դիզայն և Պրոդաքշն',
+        pageTitle: 'Atelier Vespera — Միջոցառումների Դիզայն և Պրոդաքշն',
         brandSub: 'Միջոցառումների Դիզայն · Երևան',
         navStory: 'Մոտեցում',
         navSlideshow: 'Սլայդշոու',
@@ -1774,40 +1735,40 @@
         navPackages: 'Փաթեթներ',
         navGallery: 'Պատկերասրահ',
         navEstimator: 'Հաշվիչ',
-        headerBookBtn: 'Ամրագրել Խորհրդատվություն',
-        mobileBookBtn: 'Ամրագրել Խորհրդատվություն',
+        headerBookBtn: 'Ամրագրել Հանդիպում',
+        mobileBookBtn: 'Ամրագրել Հանդիպում',
         heroBadge: 'Անհատական Միջոցառումների Դիզայն և Պրոդաքշն',
         heroTitle: 'Հավերժական Տոներ՝ Նրբաճաշակ Շքեղությամբ',
-        heroSubtitle: 'Նշանադրության ջերմ առաջարկներից ու կնունքներից մինչև մեծ շուքով հարսանիքներ, հոբելյաններ և երեկոյան գալա միջոցառումներ՝ Atelier Vespera-ն համադրում է տարածքի ձևավորումը, ծաղկային լուծումները, լուսավորությունն ու հյուրընկալությունը։',
+        heroSubtitle: 'Առաջարկներից ու կնունքներից մինչև հարսանիքներ, հոբելյաններ և երեկոյան գալա երեկոներ՝ Atelier Vespera-ն համադրում է տարածքի ձևավորումը, ծաղկային լուծումները, լույսն ու հյուրընկալությունը։',
         heroCtaPrimary: 'Պլանավորել Տոնը',
         heroCtaSecondary: 'Դիտել Սլայդշոուն',
         heroStats: [
           { num: '180+', lbl: 'Իրականացված Տոն' },
-          { num: '5', lbl: 'Հիմնական Ձևաչափ' },
-          { num: '3', lbl: 'Ծառայության Փաթեթ' }
+          { num: '5', lbl: 'Ձևաչափ' },
+          { num: '3', lbl: 'Փաթեթ' }
         ],
-        heroVideoTitle: 'Կարճ Տեսահոլովակ · 128905-742901848_medium.mp4',
+        heroVideoTitle: 'Տեսահոլովակ · 128905-742901848_medium.mp4',
         heroVideoSub: 'Հարսանիքներ · Առաջարկներ · Կնունքներ · Գալա',
         pauseLabel: 'Դադար',
         playLabel: 'Միացնել',
         storyTag: 'Մեր Մոտեցումը',
         storyTitle: 'Միջավայր՝ Կերտված Հյուրերի Համար',
-        storyBody1: 'Յուրաքանչյուր տոն սկսվում է ուշադիր լսելուց։ Անկախ նրանից՝ պլանավորում եք առանձնացված առաջարկ, ընտանեկան կնունք, հարսանյաց ընդունելություն կամ երեկոյան գալա, մենք պահպանում ենք տարածքի ներդաշնակությունը, ջերմ լույսն ու հյուրերի հանգիստ ռիթմը։',
-        storyBody2: 'Ավելորդ ծանրաբեռնվածության փոխարեն մենք ընդգծում ենք հիմնական ակցենտները, որակյալ գործվածքներն ու անհատական համակարգումը, որպեսզի Դուք ամբողջությամբ վայելեք օրը։',
-        storyBookBtn: 'Ամրագրել Անհատական Խորհրդատվություն',
+        storyBody1: 'Յուրաքանչյուր տոն սկսվում է ուշադիր լսելուց։ Անկախ նրանից՝ պլանավորում եք առանձնացված առաջարկ, ընտանեկան կնունք, հարսանյաց ընդունելություն կամ երեկոյան գալա, մենք պահպանում ենք տարածքի ներդաշնակությունը, ջերմ լույսն ու հանգիստ ռիթմը։',
+        storyBody2: 'Ավելորդ ծանրաբեռնվածության փոխարեն ընդգծում ենք հիմնական շեշտադրումները, որակյալ գործվածքներն ու անհատական համակարգումը, որպեսզի Դուք ամբողջությամբ վայելեք օրը։',
+        storyBookBtn: 'Ամրագրել Խորհրդատվություն',
         slideTag: 'Տոնական Սլայդշոու',
-        slideTitle: 'Տոնակատարության Երեք Բնորոշ Պահ',
-        slideDesc: 'Անցեք երեք տեսարաններով՝ մոմերի լույսով ընդունելությունից մինչև առանձնացված առաջարկներ և երեկոյան գալա։',
+        slideTitle: 'Տոնակատարության Երեք Պահ',
+        slideDesc: 'Անցեք երեք տեսարաններով՝ մոմերի լույսով ընդունելությունից մինչև առանձնացված առաջարկներ և գալա։',
         slideDotLabels: ['Ընդունելություն', 'Առաջարկ', 'Գալա'],
-        celebTag: 'Տոնակատարությունների Ուղղություններ',
+        celebTag: 'Տոների Ուղղություններ',
         celebTitle: 'Մեր Հիմնական Ձևաչափերը',
-        celebDesc: 'Անհատական ձևավորում, ժամանակացույցի հստակ կառավարում և բարձրակարգ հյուրընկալություն՝ ընտանեկան կարևոր իրադարձությունների համար։',
+        celebDesc: 'Անհատական ձևավորում, ժամանակացույցի հստակ կառավարում և բարձրակարգ հյուրընկալություն՝ ընտանեկան կարևոր օրերի համար։',
         celebrations: [
-          { id: 'weddings', title: 'Հարսանիքներ', tag: 'Ամբողջական Տոն', desc: 'Արարողության ձևավորում, սեղանների սերվիրովկա, լուսավորություն և ամբողջ օրվա կազմակերպչական համակարգում։' },
-          { id: 'proposals', title: 'Նշանադրության Առաջարկներ', tag: 'Առանձնացված Պահ', desc: 'Նուրբ և ժամանակային առումով ճշգրիտ միջավայր՝ ծաղիկներով, մոմերով և աննկատ համակարգմամբ։' },
+          { id: 'weddings', title: 'Հարսանիքներ', tag: 'Ամբողջական Տոն', desc: 'Արարողության ձևավորում, սեղանների սերվիրովկա, լուսավորություն և ամբողջ օրվա համակարգում։' },
+          { id: 'proposals', title: 'Առաջարկներ', tag: 'Առանձնացված Պահ', desc: 'Նուրբ և ժամանակային առումով ճշգրիտ միջավայր՝ ծաղիկներով, մոմերով և աննկատ համակարգմամբ։' },
           { id: 'christenings', title: 'Կնունքներ', tag: 'Ընտանեկան Խորհուրդ', desc: 'Ջերմ ու լուսավոր ձևավորում՝ օրհնության արարողության և հանգիստ ընտանեկան հյուրասիրության համար։' },
-          { id: 'anniversaries', title: 'Հոբելյաններ', tag: 'Կարևոր Տարեդարձ', desc: 'Անհատական շեշտադրումներ, տոնական սեղանի ձևավորում և հարմարավետ սպասարկում բոլոր սերունդների հյուրերի համար։' },
-          { id: 'galas', title: 'Երեկոյան Գալա Միջոցառումներ', tag: 'Պրոդաքշն', desc: 'Բեմի, հանգստի գոտու և ճաշկերույթի միասնական դիզայն՝ հստակ տեխնիկական ու կազմակերպչական կառավարմամբ։' }
+          { id: 'anniversaries', title: 'Հոբելյաններ', tag: 'Կարևոր Տարեդարձ', desc: 'Անհատական շեշտադրումներ, տոնական սեղանի ձևավորում և հարմարավետ սպասարկում բոլոր հյուրերի համար։' },
+          { id: 'galas', title: 'Գալա Երեկոներ', tag: 'Պրոդաքշն', desc: 'Բեմի, հանգստի գոտու և ճաշկերույթի միասնական դիզայն՝ հստակ կազմակերպչական կառավարմամբ։' }
         ],
         pkgTag: 'Ընտրված Փաթեթներ',
         pkgTitle: 'Պլանավորման և Պրոդաքշնի Փաթեթներ',
@@ -1838,8 +1799,8 @@
             badge: 'Մասշտաբային Պրոդաքշն',
             estLabel: 'Մոտավոր՝ սկսած 8,500,000 ֏ (~$21,800)',
             baseAmd: 8500000,
-            desc: 'Առանցքային լիարժեք պրոդաքշն՝ մեծ հարսանիքների ու գալա երեկոների համար՝ անհատական կոնստրուկցիաներով և բազմօրյա լոգիստիկայով։',
-            features: ['Անհատական կոնստրուկցիաներ և բացառիկ ծաղիկներ', 'Բազմօրյա ծրագիր և հյուրերի ուղեկցում', 'Տեխնիկական լույսի և ձայնի համակարգում', 'Ավագ պրոդյուսերների ներկայություն միջոցառման ընթացքում']
+            desc: 'Ամբողջական պրոդաքշն՝ մեծ հարսանիքների ու գալա երեկոների համար՝ անհատական կոնստրուկցիաներով և բազմօրյա լոգիստիկայով։',
+            features: ['Անհատական կոնստրուկցիաներ և բացառիկ ծաղիկներ', 'Բազմօրյա ծրագիր և հյուրերի ուղեկցում', 'Տեխնիկական լույսի և ձայնի համակարգում', 'Ավագ պրոդյուսերների ներկայություն տեղում']
           }
         ],
         pkgCta: 'Ընտրել Փաթեթը',
@@ -1886,11 +1847,15 @@
         bookingModalTag: 'Անհատական Խորհրդատվություն',
         bookingModalTitle: 'Ամրագրել Առաջին Հանդիպումը',
         bookNameLabel: 'Ձեր Անուն Ազգանունը',
+        bookNamePlaceholder: 'Անի Հակոբյան',
         bookPhoneLabel: 'Հեռախոս կամ Telegram',
+        bookPhonePlaceholder: '+374 91 000 000',
         bookDateLabel: 'Նախատեսվող Ամիս / Ամսաթիվ',
+        bookDatePlaceholder: 'Սեպտեմբեր 2027',
         bookEventLabel: 'Միջոցառման Տեսակ',
         bookTierLabel: 'Նախընտրելի Փաթեթ',
         bookNotesLabel: 'Նշումներ և Հաշվարկի Տվյալներ',
+        bookNotesPlaceholder: 'Նշեք հյուրերի քանակը, սրահի գաղափարները կամ տեսլականը...',
         bookingSubmitBtn: 'Ուղարկել Հայտը',
         bookingConfirmedMsg: 'Շնորհակալություն։ Ձեր խորհրդատվության հայտը պատրաստված է մեր թիմի համար։'
       },
@@ -2016,11 +1981,15 @@
         bookingModalTag: 'Персональная Консультация',
         bookingModalTitle: 'Записаться на Встречу',
         bookNameLabel: 'Ваше Имя',
+        bookNamePlaceholder: 'Ани Акопян',
         bookPhoneLabel: 'Телефон или Telegram',
+        bookPhonePlaceholder: '+374 91 000 000',
         bookDateLabel: 'Желаемый Месяц / Дата',
+        bookDatePlaceholder: 'Сентябрь 2027',
         bookEventLabel: 'Тип События',
         bookTierLabel: 'Предпочтительный Пакет',
         bookNotesLabel: 'Комментарий и Расчёт',
+        bookNotesPlaceholder: 'Укажите число гостей, идеи площадки или пожелания...',
         bookingSubmitBtn: 'Отправить Заявку',
         bookingConfirmedMsg: 'Спасибо. Ваша заявка на консультацию подготовлена для команды студии.'
       }
@@ -2031,6 +2000,7 @@
     let currentSlideIndex = 0;
     let currentGalleryFilter = 'all';
     let activeCelebId = 'weddings';
+    let activeGalleryCategory = 'weddings';
 
     function formatCurrency(amdAmount, currency) {
       if (currency === 'USD') {
@@ -2065,13 +2035,12 @@
       const canvas = document.getElementById('introFallbackCanvas');
       const toggleBtn = document.getElementById('introToggleBtn');
       const toggleLabel = document.getElementById('introToggleLabel');
-      const t = TRANSLATIONS[currentLang];
 
       function showCanvasFallback() {
         drawFallbackCanvas();
         video.classList.add('hidden');
         canvas.classList.remove('hidden');
-        toggleLabel.textContent = t.playLabel;
+        toggleLabel.textContent = TRANSLATIONS[currentLang].playLabel;
       }
 
       video.addEventListener('error', showCanvasFallback);
@@ -2079,7 +2048,7 @@
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          toggleLabel.textContent = t.playLabel;
+          toggleLabel.textContent = TRANSLATIONS[currentLang].playLabel;
         });
       }
 
@@ -2356,11 +2325,13 @@
 
     function openGalleryModal(item) {
       const t = TRANSLATIONS[currentLang];
+      activeGalleryCategory = item.category || 'weddings';
       document.getElementById('galleryModalCategory').textContent = t.galleryFilters[item.category] || item.category;
       document.getElementById('galleryModalTitle').textContent = item.titles[currentLang] || item.titles.en;
       document.getElementById('galleryModalImg').src = item.url;
       document.getElementById('galleryModalImg').alt = item.titles[currentLang] || item.titles.en;
       document.getElementById('galleryModalCaption').textContent = item.captions[currentLang] || item.captions.en;
+      document.getElementById('galleryModalBookLabel').textContent = t.galleryModalBookLabel;
       document.getElementById('galleryModal').classList.remove('hidden');
     }
 
@@ -2373,11 +2344,15 @@
       document.getElementById('bookingModalTag').textContent = t.bookingModalTag;
       document.getElementById('bookingModalTitle').textContent = t.bookingModalTitle;
       document.getElementById('bookNameLabel').textContent = t.bookNameLabel;
+      document.getElementById('bookName').placeholder = t.bookNamePlaceholder;
       document.getElementById('bookPhoneLabel').textContent = t.bookPhoneLabel;
+      document.getElementById('bookPhone').placeholder = t.bookPhonePlaceholder;
       document.getElementById('bookDateLabel').textContent = t.bookDateLabel;
+      document.getElementById('bookDate').placeholder = t.bookDatePlaceholder;
       document.getElementById('bookEventLabel').textContent = t.bookEventLabel;
       document.getElementById('bookTierLabel').textContent = t.bookTierLabel;
       document.getElementById('bookNotesLabel').textContent = t.bookNotesLabel;
+      document.getElementById('bookNotes').placeholder = t.bookNotesPlaceholder;
       document.getElementById('bookingSubmitBtn').textContent = t.bookingSubmitBtn;
       document.getElementById('bookingConfirmation').classList.add('hidden');
 
@@ -2482,6 +2457,24 @@
       populateEstimatorSelects(t);
       recalculateEstimate();
 
+      document.getElementById('celebModalTag').textContent = t.celebModalTag;
+      document.getElementById('celebModalBookLabel').textContent = t.celebModalBookLabel;
+      document.getElementById('galleryModalBookLabel').textContent = t.galleryModalBookLabel;
+
+      document.getElementById('bookingModalTag').textContent = t.bookingModalTag;
+      document.getElementById('bookingModalTitle').textContent = t.bookingModalTitle;
+      document.getElementById('bookNameLabel').textContent = t.bookNameLabel;
+      document.getElementById('bookName').placeholder = t.bookNamePlaceholder;
+      document.getElementById('bookPhoneLabel').textContent = t.bookPhoneLabel;
+      document.getElementById('bookPhone').placeholder = t.bookPhonePlaceholder;
+      document.getElementById('bookDateLabel').textContent = t.bookDateLabel;
+      document.getElementById('bookDate').placeholder = t.bookDatePlaceholder;
+      document.getElementById('bookEventLabel').textContent = t.bookEventLabel;
+      document.getElementById('bookTierLabel').textContent = t.bookTierLabel;
+      document.getElementById('bookNotesLabel').textContent = t.bookNotesLabel;
+      document.getElementById('bookNotes').placeholder = t.bookNotesPlaceholder;
+      document.getElementById('bookingSubmitBtn').textContent = t.bookingSubmitBtn;
+
       document.getElementById('footerTagline').textContent = t.footerTagline;
       document.getElementById('footerContactHeading').textContent = t.footerContactHeading;
       document.getElementById('footerLocation').textContent = t.footerLocation;
@@ -2532,7 +2525,7 @@
       document.getElementById('applyEstimateToInquiryBtn').addEventListener('click', () => {
         const rangeText = document.getElementById('estTotalDisplay').textContent;
         const guests = document.getElementById('estGuests').value;
-        const noteText = `${rangeText} · ${guests} guests`;
+        const noteText = `${rangeText} · ${guests}`;
         openBookingModal({
           eventId: document.getElementById('estEventType').value,
           tierId: document.getElementById('estPackageTier').value,
@@ -2548,6 +2541,13 @@
         const selectedId = activeCelebId;
         closeCelebModal();
         openBookingModal({ eventId: selectedId });
+      });
+
+      document.getElementById('galleryModalBookBtn').addEventListener('click', () => {
+        const styleTitle = document.getElementById('galleryModalTitle').textContent;
+        const catId = activeGalleryCategory;
+        closeGalleryModal();
+        openBookingModal({ eventId: catId, notes: styleTitle });
       });
 
       document.getElementById('closeCelebModalBtn').addEventListener('click', closeCelebModal);
