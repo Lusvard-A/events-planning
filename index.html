@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Atelier Vespera — Luxury Event Design &amp; Production</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Armenian"', 'system-ui', 'sans-serif'],
+            display: ['"Cormorant Garamond"', '"Noto Sans Armenian"', 'Georgia', 'serif']
+          },
+          colors: {
+            silk: '#F9F7F4',
+            charcoal: '#1A1514',
+            taupe: '#5E534F',
+            burgundy: '#6E2233',
+            gold: '#B88A44'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #1A1514;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .luxury-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -16px rgba(26, 21, 20, 0.16);
+      border-color: #B88A44;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.18s ease-out;
+    }
+    .modal-panel {
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body id="top" class="min-h-screen flex flex-col bg-white text-[#1A1514] selection:bg-[#F9F7F4] selection:text-[#6E2233]">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E6DDD0]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
+        <span class="w-9 h-9 rounded-full bg-[#6E2233] text-white font-display text-lg font-semibold flex items-center justify-center shrink-0">
+          V
+        </span>
+        <div class="min-w-0">
+          <span class="block font-display text-base sm:text-lg font-semibold text-[#1A1514] truncate group-hover:text-[#6E2233] transition-colors">
+            Atelier Vespera
+          </span>
+          <span id="brandSub" class="block text-[11px] font-medium text-[#5E534F] truncate">
+            Event Design &amp; Production · Yerevan
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-xs font-semibold text-[#5E534F]">
+        <a id="navCelebrations" href="#celebrations" class="hover:text-[#6E2233] transition-colors">Celebrations</a>
+        <a id="navReel" href="#reel" class="hover:text-[#6E2233] transition-colors">Motion Reel</a>
+        <a id="navPackages" href="#packages" class="hover:text-[#6E2233] transition-colors">Packages</a>
+        <a id="navGallery" href="#gallery" class="hover:text-[#6E2233] transition-colors">Gallery</a>
+        <a id="navEstimator" href="#estimator" class="hover:text-[#6E2233] transition-colors">Estimator</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="relative">
+          <label for="langSelect" class="sr-only">Language</label>
+          <select
+            id="langSelect"
+            aria-label="Choose language"
+            class="appearance-none min-h-[38px] rounded-full bg-[#F9F7F4] hover:bg-[#F2ECE3] text-[#1A1514] border border-[#D8C7AE] pl-3 pr-7 py-1.5 text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus:border-[#B88A44]"
+          >
+            <option value="hy">🇦🇲 Հայերեն</option>
+            <option value="en" selected>🇬🇧 English</option>
+            <option value="ru">🇷🇺 Русский</option>
+          </select>
+          <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#B88A44] font-bold" aria-hidden="true">▾</span>
+        </div>
+
+        <button
+          type="button"
+          data-open-booking
+          class="hidden sm:inline-flex items-center justify-center min-h-[38px] rounded-full bg-[#6E2233] hover:bg-[#571A28] text-white text-xs font-semibold px-4 py-1.5 transition-colors cursor-pointer"
+        >
+          <span id="headerBookBtn">Book Consultation</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle menu"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F9F7F4] hover:bg-[#F2ECE3] border border-[#D8C7AE] text-[#1A1514] cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden bg-white border-t border-[#E6DDD0] px-4 py-4 space-y-3">
+      <div class="flex flex-col space-y-2 text-sm font-semibold text-[#1A1514]">
+        <a id="mNavCelebrations" href="#celebrations" class="py-1.5 hover:text-[#6E2233] m-link">Celebrations</a>
+        <a id="mNavReel" href="#reel" class="py-1.5 hover:text-[#6E2233] m-link">Motion Reel</a>
+        <a id="mNavPackages" href="#packages" class="py-1.5 hover:text-[#6E2233] m-link">Packages</a>
+        <a id="mNavGallery" href="#gallery" class="py-1.5 hover:text-[#6E2233] m-link">Gallery</a>
+        <a id="mNavEstimator" href="#estimator" class="py-1.5 hover:text-[#6E2233] m-link">Estimator</a>
+      </div>
+      <button
+        type="button"
+        data-open-booking
+        class="w-full min-h-[44px] rounded-xl bg-[#6E2233] hover:bg-[#571A28] text-white text-sm font-semibold px-4 py-2.5 cursor-pointer"
+      >
+        <span id="mobileBookBtn">Book Consultation</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-white">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-14 sm:pt-14 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 rounded-full bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6E2233]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#B88A44]"></span>
+            <span id="heroBadge">Bespoke Event Architecture &amp; Production</span>
+          </span>
+
+          <h1 id="heroTitle" class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-tight text-[#1A1514] leading-[1.08]">
+            Timeless Celebrations Crafted with Quiet Grandeur
+          </h1>
+
+          <p id="heroSubtitle" class="text-sm sm:text-base text-[#5E534F] leading-relaxed max-w-2xl">
+            From intimate engagement proposals and christenings to grand weddings, milestone anniversaries, and executive galas, Atelier Vespera orchestrates every spatial, floral, lighting, and hospitality detail.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              data-open-booking
+              class="inline-flex items-center justify-center min-h-[46px] rounded-2xl bg-[#6E2233] hover:bg-[#571A28] text-white text-sm font-semibold px-6 py-3 transition-colors cursor-pointer"
+            >
+              <span id="heroCtaPrimary">Plan Your Event</span>
+            </button>
+            <a
+              id="heroCtaSecondary"
+              href="#estimator"
+              class="inline-flex items-center justify-center min-h-[46px] rounded-2xl bg-[#F9F7F4] hover:bg-[#F1ECE4] text-[#1A1514] border border-[#D8C7AE] text-sm font-semibold px-5 py-3 transition-colors"
+            >
+              Approximate Estimator
+            </a>
+          </div>
+
+          <div id="heroStats" class="grid grid-cols-3 gap-4 pt-5 border-t border-[#E6DDD0] max-w-lg">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-[#F9F7F4] border border-[#D8C7AE] p-3.5 sm:p-4">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/4.4] bg-[#F9F7F4]">
+              <img
+                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85"
+                onerror="this.src='https://placehold.co/800x880/F9F7F4/6E2233?text=Atelier+Vespera'"
+                alt="Candlelit luxury reception table with floral styling"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-x-3 bottom-3 rounded-xl bg-white/95 backdrop-blur-xs border border-[#D8C7AE] px-4 py-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p id="heroCardTitle" class="text-xs font-bold text-[#1A1514] truncate">Full-Service Event Production</p>
+                  <p id="heroCardSub" class="text-[11px] text-[#5E534F] truncate">Weddings · Proposals · Christenings · Galas</p>
+                </div>
+                <span class="shrink-0 rounded-full bg-[#F9F7F4] border border-[#B88A44] text-[#6E2233] text-[10px] font-bold px-2.5 py-1">
+                  Yerevan &amp; Beyond
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebration Types Section -->
+    <section id="celebrations" class="py-12 sm:py-16 bg-[#F9F7F4] border-y border-[#E6DDD0]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+          <span id="celebTag" class="text-xs font-bold uppercase tracking-wider text-[#B88A44]">Celebration Portfolio</span>
+          <h2 id="celebTitle" class="font-display text-3xl sm:text-4xl font-semibold text-[#1A1514] mt-1">
+            Signature Celebrations We Design
+          </h2>
+          <p id="celebDesc" class="text-sm sm:text-base text-[#5E534F] mt-2 leading-relaxed">
+            Tailored scenography, guest pacing, and hospitality for meaningful family milestones and refined gatherings.
+          </p>
+        </div>
+
+        <div id="celebrationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Atmosphere Motion Reel · Live Preview (Real HTML5 <video> + Live Canvas Stream Fallback) -->
+    <section id="reel" class="py-12 sm:py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span id="reelPill" class="inline-flex items-center gap-1.5 rounded-full bg-[#F9F7F4] border border-[#D8C7AE] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6E2233]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6E2233]"></span>
+              <span id="reelPillText">Atmosphere Motion Reel · Live Preview</span>
+            </span>
+            <h2 id="reelTitle" class="font-display text-3xl sm:text-4xl font-semibold text-[#1A1514] mt-2">
+              Motion &amp; Candlelight Vignettes
+            </h2>
+            <p id="reelSubtitle" class="text-sm text-[#5E534F] mt-1 max-w-2xl">
+              Switch scenes below to watch live motion footage with play/pause and mute/unmute controls.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="reelPlayPauseBtn"
+              class="min-h-[42px] rounded-xl bg-[#6E2233] hover:bg-[#571A28] text-white text-xs font-semibold px-4 py-2 transition-colors cursor-pointer"
+            >
+              <span id="reelPlayPauseLabel">Pause</span>
+            </button>
+            <button
+              type="button"
+              id="reelMuteBtn"
+              class="min-h-[42px] rounded-xl bg-[#F9F7F4] hover:bg-[#F0EAE1] text-[#1A1514] border border-[#D8C7AE] text-xs font-semibold px-4 py-2 transition-colors cursor-pointer"
+            >
+              <span id="reelMuteLabel">Muted</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#F9F7F4] border border-[#D8C7AE] p-3.5 sm:p-5 space-y-4">
+          <div class="relative rounded-2xl overflow-hidden aspect-video bg-[#1A1514] border border-[#D8C7AE]">
+            <!-- Primary HTML5 Video Player -->
+            <video
+              id="atmosphereVideo"
+              class="w-full h-full object-cover"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+            ></video>
+
+            <!-- Live Canvas Video Fallback (used automatically if external MP4 cannot stream) -->
+            <canvas
+              id="atmosphereFallbackCanvas"
+              width="1280"
+              height="720"
+              class="hidden w-full h-full object-cover"
+            ></canvas>
+
+            <!-- Subtle Top-Left Scene Badge -->
+            <div class="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 rounded-full bg-white/95 backdrop-blur-xs border border-[#D8C7AE] px-3 py-1 text-[11px] font-bold text-[#1A1514]">
+              <span id="reelActiveBadge">Scene 01 · Grand Reception</span>
+            </div>
+
+            <!-- Subtle Bottom Scene Caption -->
+            <div class="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-xl bg-white/95 backdrop-blur-xs border border-[#D8C7AE] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <p id="reelSceneCaption" class="text-xs sm:text-sm font-semibold text-[#1A1514]">
+                Warm candlelight, layered floral installations, and curated guest tables.
+              </p>
+              <span id="reelSourceMode" class="text-[11px] font-medium text-[#6E2233] shrink-0">HD Motion</span>
+            </div>
+          </div>
+
+          <!-- Interactive Scene Switcher -->
+          <div id="reelSceneButtons" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section + Package Details Pop-up -->
+    <section id="packages" class="py-12 sm:py-16 bg-[#F9F7F4] border-y border-[#E6DDD0]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+          <span id="pkgTag" class="text-xs font-bold uppercase tracking-wider text-[#B88A44]">Curated Collections</span>
+          <h2 id="pkgTitle" class="font-display text-3xl sm:text-4xl font-semibold text-[#1A1514] mt-1">
+            Planning &amp; Production Tiers
+          </h2>
+          <p id="pkgSubtitle" class="text-sm sm:text-base text-[#5E534F] mt-2">
+            Starting figures are approximate estimates and may change based on your guest count, venue, floral and lighting scope, season, and custom requests. Every detail is discussed personally.
+          </p>
+        </div>
+
+        <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase Gallery + Lightbox Pop-up -->
+    <section id="gallery" class="py-12 sm:py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          <div>
+            <span id="galTag" class="text-xs font-bold uppercase tracking-wider text-[#B88A44]">Visual Archive</span>
+            <h2 id="galTitle" class="font-display text-3xl sm:text-4xl font-semibold text-[#1A1514] mt-1">
+              Curated Celebration Gallery
+            </h2>
+          </div>
+
+          <div id="galleryFilterBar" class="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by celebration type">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Approximate Budget Estimator Section -->
+    <section id="estimator" class="py-12 sm:py-16 bg-[#F9F7F4] border-t border-[#E6DDD0]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="rounded-3xl bg-white border border-[#D8C7AE] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span id="estTag" class="text-xs font-bold uppercase tracking-wider text-[#B88A44]">Approximate Calculator</span>
+              <h2 id="estTitle" class="font-display text-3xl sm:text-4xl font-semibold text-[#1A1514] mt-1">
+                Rough Event Estimate Builder
+              </h2>
+              <p id="estDisclaimer" class="mt-2.5 rounded-2xl bg-[#F9F7F4] border border-[#D8C7AE] p-3.5 text-xs sm:text-sm text-[#5E534F] leading-relaxed">
+                <strong>Approximate estimate only:</strong> Figures shown here are preliminary ballparks and may change depending on guest count, venue architecture, floral and lighting complexity, date/season, entertainment, and custom production requirements. All remaining details are discussed personally during your consultation.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label id="estTypeLabel" for="estEventType" class="block text-xs font-bold text-[#1A1514] mb-1.5">
+                  Celebration Type
+                </label>
+                <select id="estEventType" class="w-full min-h-[44px] rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1A1514] focus:outline-none focus:border-[#B88A44]">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+
+              <div>
+                <label id="estTierLabel" for="estTierSelect" class="block text-xs font-bold text-[#1A1514] mb-1.5">
+                  Production Scope
+                </label>
+                <select id="estTierSelect" class="w-full min-h-[44px] rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1A1514] focus:outline-none focus:border-[#B88A44]">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label id="estGuestsLabel" for="estGuestsRange" class="text-xs font-bold text-[#1A1514]">
+                  Estimated Guests
+                </label>
+                <span id="estGuestsValue" class="text-xs font-bold text-[#6E2233]">120 guests</span>
+              </div>
+              <input
+                id="estGuestsRange"
+                type="range"
+                min="20"
+                max="400"
+                step="10"
+                value="120"
+                class="w-full accent-[#6E2233] cursor-pointer"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <span id="estAddonsLabel" class="block text-xs font-bold text-[#1A1514]">Optional Enhancements</span>
+              <div id="estAddonsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-3xl bg-[#F9F7F4] border border-[#D8C7AE] p-5 sm:p-6 space-y-4">
+            <span id="estResultBadge" class="inline-block rounded-full bg-white text-[#6E2233] border border-[#D8C7AE] text-[11px] font-bold px-3 py-1">
+              Approximate Ballpark
+            </span>
+            <div>
+              <p id="estResultLabel" class="text-xs font-semibold text-[#5E534F]">Estimated Range (Subject to Change)</p>
+              <p id="estTotalDisplay" class="font-display text-3xl sm:text-4xl font-semibold text-[#1A1514] mt-1">$8,400 – $10,200</p>
+            </div>
+            <p id="estResultNote" class="text-xs text-[#5E534F] leading-relaxed">
+              Final pricing may vary once venue logistics, custom floral/lighting specs, and personal preferences are reviewed together.
+            </p>
+            <button
+              type="button"
+              id="estBookBtn"
+              class="w-full min-h-[46px] rounded-2xl bg-[#6E2233] hover:bg-[#571A28] text-white text-sm font-semibold px-4 py-3 transition-colors cursor-pointer"
+            >
+              <span id="estBookBtnText">Discuss This Estimate Personally</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#F9F7F4] border-t border-[#E6DDD0] text-[#1A1514]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+      <div class="space-y-2">
+        <p class="font-display text-xl font-semibold text-[#1A1514]">Atelier Vespera</p>
+        <p id="footerDesc" class="text-[#5E534F] leading-relaxed">
+          Bespoke celebrations, refined scenography, and personal planning in Yerevan.
+        </p>
+      </div>
+
+      <div class="space-y-1.5 text-[#5E534F]">
+        <p id="footerContactHeading" class="font-bold uppercase tracking-wider text-[11px] text-[#B88A44]">Contact &amp; Studio</p>
+        <p class="font-medium text-[#1A1514]">28 Tumanyan Street, Yerevan</p>
+        <p>hello@vesperaevents.example</p>
+        <p>+374 10 48 92 10</p>
+      </div>
+
+      <div class="space-y-2">
+        <p id="footerBookingHeading" class="font-bold uppercase tracking-wider text-[11px] text-[#B88A44]">Personal Consultation</p>
+        <p id="footerBookingNote" class="text-[#5E534F] leading-relaxed">
+          All estimates are approximate and may change; full details and final scope are discussed personally.
+        </p>
+        <button
+          type="button"
+          data-open-booking
+          class="min-h-[40px] rounded-xl bg-[#6E2233] hover:bg-[#571A28] text-white text-xs font-semibold px-4 py-2 transition-colors cursor-pointer"
+        >
+          <span id="footerBookBtn">Book Consultation</span>
+        </button>
+      </div>
+    </div>
+    <div class="border-t border-[#E6DDD0] py-4 px-4 text-center text-[11px] text-[#5E534F]">
+      <span id="footerCopy">© <span id="yearNow">2026</span> Atelier Vespera · Sample pricing &amp; estimates for discussion</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: PACKAGE DETAILS POP-UP
+       ========================================================================= -->
+  <div id="packageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A1514]/55 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pkgModalTitle">
+    <div class="modal-panel w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-[#D8C7AE] shadow-2xl p-5 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#E6DDD0] pb-3.5">
+        <div>
+          <span id="pkgModalPrice" class="inline-block rounded-full bg-[#F9F7F4] border border-[#D8C7AE] text-[#6E2233] text-xs font-bold px-3 py-0.5 mb-1"></span>
+          <h3 id="pkgModalTitle" class="font-display text-2xl font-semibold text-[#1A1514]"></h3>
+        </div>
+        <button type="button" id="closePkgModal" aria-label="Close package details" class="w-9 h-9 rounded-full bg-[#F9F7F4] hover:bg-[#EFE9DF] border border-[#D8C7AE] text-[#1A1514] font-bold text-xs cursor-pointer">✕</button>
+      </div>
+      <p id="pkgModalSummary" class="text-xs sm:text-sm text-[#5E534F] leading-relaxed"></p>
+      <ul id="pkgModalFeatures" class="space-y-2 text-xs sm:text-sm text-[#1A1514]"></ul>
+      <div class="rounded-2xl bg-[#F9F7F4] border border-[#D8C7AE] p-3.5 text-xs text-[#5E534F] leading-relaxed">
+        <span id="pkgModalDisclaimer"></span>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-1">
+        <button type="button" id="pkgModalCloseBtn" class="min-h-[42px] rounded-xl bg-[#F9F7F4] hover:bg-[#EFE9DF] border border-[#D8C7AE] text-xs font-semibold px-4 py-2 text-[#1A1514] cursor-pointer"></button>
+        <button type="button" id="pkgModalBookBtn" class="min-h-[42px] rounded-xl bg-[#6E2233] hover:bg-[#571A28] text-white text-xs font-semibold px-5 py-2 cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: GALLERY LIGHTBOX POP-UP
+       ========================================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A1514]/65 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal-panel w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-[#D8C7AE] shadow-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="lbCategory" class="inline-block rounded-full bg-[#F9F7F4] border border-[#D8C7AE] text-[#6E2233] text-[11px] font-bold px-3 py-0.5 mb-1"></span>
+          <h3 id="lbTitle" class="font-display text-xl sm:text-2xl font-semibold text-[#1A1514]"></h3>
+        </div>
+        <button type="button" id="closeLightboxModal" aria-label="Close lightbox" class="w-9 h-9 rounded-full bg-[#F9F7F4] hover:bg-[#EFE9DF] border border-[#D8C7AE] text-[#1A1514] font-bold text-xs cursor-pointer">✕</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-[#F9F7F4] border border-[#E6DDD0] aspect-[16/10]">
+        <img id="lbImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="lbCaption" class="text-xs sm:text-sm text-[#5E534F]"></p>
+        <button type="button" id="lbBookBtn" class="shrink-0 min-h-[42px] rounded-xl bg-[#6E2233] hover:bg-[#571A28] text-white text-xs font-semibold px-5 py-2 cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: CONSULTATION BOOKING POP-UP
+       ========================================================================= -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A1514]/55 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <div class="modal-panel w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-[#D8C7AE] shadow-2xl p-5 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#E6DDD0] pb-3.5">
+        <div>
+          <span id="bookBadge" class="inline-block rounded-full bg-[#F9F7F4] border border-[#D8C7AE] text-[#6E2233] text-[11px] font-bold px-3 py-0.5 mb-1"></span>
+          <h3 id="bookTitle" class="font-display text-2xl font-semibold text-[#1A1514]"></h3>
+        </div>
+        <button type="button" id="closeBookingModal" aria-label="Close booking dialog" class="w-9 h-9 rounded-full bg-[#F9F7F4] hover:bg-[#EFE9DF] border border-[#D8C7AE] text-[#1A1514] font-bold text-xs cursor-pointer">✕</button>
+      </div>
+
+      <p id="bookPricingNotice" class="rounded-2xl bg-[#F9F7F4] border border-[#D8C7AE] p-3 text-xs text-[#5E534F] leading-relaxed"></p>
+
+      <form id="bookingForm" class="space-y-3.5 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="bLabelName" for="bName" class="block text-xs font-bold text-[#1A1514] mb-1"></label>
+            <input id="bName" type="text" required class="w-full min-h-[42px] rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-2 text-xs sm:text-sm text-[#1A1514] focus:outline-none focus:border-[#B88A44]" />
+          </div>
+          <div>
+            <label id="bLabelContact" for="bContact" class="block text-xs font-bold text-[#1A1514] mb-1"></label>
+            <input id="bContact" type="text" required class="w-full min-h-[42px] rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-2 text-xs sm:text-sm text-[#1A1514] focus:outline-none focus:border-[#B88A44]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="bLabelType" for="bEventType" class="block text-xs font-bold text-[#1A1514] mb-1"></label>
+            <select id="bEventType" class="w-full min-h-[42px] rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-2 text-xs sm:text-sm text-[#1A1514] focus:outline-none focus:border-[#B88A44]"></select>
+          </div>
+          <div>
+            <label id="bLabelDate" for="bEventDate" class="block text-xs font-bold text-[#1A1514] mb-1"></label>
+            <input id="bEventDate" type="date" required class="w-full min-h-[42px] rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-2 text-xs sm:text-sm text-[#1A1514] focus:outline-none focus:border-[#B88A44]" />
+          </div>
+        </div>
+
+        <div>
+          <label id="bLabelNotes" for="bNotes" class="block text-xs font-bold text-[#1A1514] mb-1"></label>
+          <textarea id="bNotes" rows="2" class="w-full rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3.5 py-2 text-xs sm:text-sm text-[#1A1514] focus:outline-none focus:border-[#B88A44]"></textarea>
+        </div>
+
+        <button type="submit" id="bSubmitBtn" class="w-full min-h-[46px] rounded-2xl bg-[#6E2233] hover:bg-[#571A28] text-white text-sm font-semibold px-4 py-3 transition-colors cursor-pointer"></button>
+      </form>
+
+      <div id="bookingReceipt" class="hidden rounded-2xl bg-[#F9F7F4] border border-[#B88A44] p-4 space-y-2 text-xs sm:text-sm">
+        <span id="receiptBadge" class="inline-block rounded-full bg-white border border-[#D8C7AE] text-[#6E2233] text-[11px] font-bold px-3 py-0.5"></span>
+        <h4 id="receiptHeading" class="font-display text-lg font-semibold text-[#1A1514]"></h4>
+        <div id="receiptSummary" class="space-y-1 text-xs text-[#1A1514]"></div>
+        <p id="receiptFootnote" class="text-xs text-[#5E534F] leading-relaxed pt-1"></p>
+        <button type="button" id="receiptNewBtn" class="w-full min-h-[40px] rounded-xl bg-white hover:bg-[#F2ECE3] border border-[#D8C7AE] text-[#6E2233] text-xs font-semibold px-4 py-2 cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TRILINGUAL DATA & APPLICATION LOGIC (HY / EN / RU)
+       ========================================================================= -->
+  <script>
+    // Reliable stock video sources with automatic live Canvas video-stream fallback
+    const REEL_SCENES = [
+      {
+        id: 'wedding',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-wedding-reception-table-with-candles-and-flowers-42874-large.mp4',
+        fallbackPoster: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
+        accent: '#6E2233',
+        gold: '#B88A44'
+      },
+      {
+        id: 'proposal',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-burning-candles-in-a-dark-room-42872-large.mp4',
+        fallbackPoster: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
+        accent: '#7C2D3E',
+        gold: '#C49A52'
+      },
+      {
+        id: 'gala',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-champagne-glasses-at-a-party-42868-large.mp4',
+        fallbackPoster: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80',
+        accent: '#5A1B2A',
+        gold: '#B88A44'
+      }
+    ];
+
+    const GALLERY_MEDIA = [
+      {
+        category: 'weddings',
+        img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'proposals',
+        img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'christenings',
+        img: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'milestones',
+        img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'galas',
+        img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        category: 'weddings',
+        img: 'https://images.unsplash.com/photo-1507504029902-52736c832926?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const SITE_DATA = {
+      en: {
+        pageTitle: 'Atelier Vespera — Luxury Event Design & Production',
+        brandSub: 'Event Design & Production · Yerevan',
+        nav: {
+          celebrations: 'Celebrations',
+          reel: 'Motion Reel',
+          packages: 'Packages',
+          gallery: 'Gallery',
+          estimator: 'Estimator',
+          book: 'Book Consultation'
+        },
+        hero: {
+          badge: 'Bespoke Event Architecture & Production',
+          title: 'Timeless Celebrations Crafted with Quiet Grandeur',
+          subtitle: 'From intimate engagement proposals and christenings to grand weddings, milestone anniversaries, and executive galas, Atelier Vespera orchestrates every spatial, floral, lighting, and hospitality detail.',
+          ctaPrimary: 'Plan Your Event',
+          ctaSecondary: 'Approximate Estimator',
+          cardTitle: 'Full-Service Event Production',
+          cardSub: 'Weddings · Proposals · Christenings · Galas',
+          stats: [
+            { value: '180+', label: 'Curated Events' },
+            { value: '100%', label: 'Bespoke Scenography' },
+            { value: '1-on-1', label: 'Personal Direction' }
+          ]
+        },
+        celebrations: {
+          tag: 'Celebration Portfolio',
+          title: 'Signature Celebrations We Design',
+          desc: 'Tailored spatial design, floral direction, lighting mood, and seamless guest flow for meaningful occasions.',
+          types: [
+            {
+              key: 'weddings',
+              title: 'Weddings',
+              desc: 'Ceremony arches, reception tablescapes, lighting choreography, and full-day coordination.'
+            },
+            {
+              key: 'proposals',
+              title: 'Engagement & Proposals',
+              desc: 'Private candlelit settings, floral arrangements, and discreet timing for unforgettable moments.'
+            },
+            {
+              key: 'christenings',
+              title: 'Christenings & Baptisms',
+              desc: 'Serene, luminous family celebrations with refined table styling and thoughtful guest care.'
+            },
+            {
+              key: 'milestones',
+              title: 'Milestone Celebrations',
+              desc: 'Anniversaries, milestone birthdays, and family reunions styled with warmth and poise.'
+            },
+            {
+              key: 'galas',
+              title: 'Corporate Galas',
+              desc: 'Brand launches, executive dinners, and private receptions with polished staging and flow.'
+            }
+          ]
+        },
+        reel: {
+          pill: 'Atmosphere Motion Reel · Live Preview',
+          title: 'Motion & Candlelight Vignettes',
+          subtitle: 'Switch scenes below to watch active video footage with play/pause and mute/unmute controls.',
+          pause: 'Pause',
+          play: 'Play',
+          muted: 'Muted',
+          unmuted: 'Sound On',
+          sourceVideo: 'Live HD Video',
+          sourceStream: 'Live Stream Preview',
+          scenes: [
+            {
+              id: 'wedding',
+              tab: 'Weddings',
+              badge: 'Scene 01 · Weddings',
+              caption: 'Candlelit wedding tablescapes, layered blooms, and warm architectural lighting.'
+            },
+            {
+              id: 'proposal',
+              tab: 'Engagement & Proposals',
+              badge: 'Scene 02 · Engagement & Proposals',
+              caption: 'Intimate evening settings with soft candlelight and curated botanical accents.'
+            },
+            {
+              id: 'gala',
+              tab: 'Corporate Galas',
+              badge: 'Scene 03 · Corporate Galas',
+              caption: 'Refined evening receptions, glassware detail, and poised hospitality.'
+            }
+          ]
+        },
+        packages: {
+          tag: 'Curated Collections',
+          title: 'Planning & Production Tiers',
+          subtitle: 'All prices below are approximate starting estimates and may change depending on guest count, venue, floral/lighting specs, season, and custom production details. Remaining details are discussed personally.',
+          basePriceLabel: 'Approximate from',
+          detailsBtn: 'View Details',
+          bookBtn: 'Book Consultation',
+          closeBtn: 'Close',
+          disclaimer: 'Approximate estimate notice: Listed prices are rough starting figures only and may change based on guest count, venue, floral and lighting scope, date/season, and custom details discussed personally.',
+          items: [
+            {
+              id: 'intimate',
+              title: 'Intimate & Proposal Edit',
+              price: '$2,400',
+              summary: 'Ideal for engagement proposals, christenings, or intimate milestone gatherings with curated styling.',
+              features: [
+                'Concept moodboard & color/material palette',
+                'Focal floral & candlelight styling setup',
+                'On-site timeline & vendor coordination'
+              ]
+            },
+            {
+              id: 'signature',
+              title: 'Signature Celebration & Wedding',
+              price: '$6,800',
+              summary: 'Comprehensive design and production for weddings, christenings, and milestone celebrations.',
+              features: [
+                'Full spatial layout, ceremony & reception styling',
+                'Custom floral architecture & ambient lighting plan',
+                'Dedicated event team on site throughout celebration'
+              ]
+            },
+            {
+              id: 'gala',
+              title: 'Grand Gala & Custom Production',
+              price: '$11,500',
+              summary: 'Large-scale weddings, multi-zone celebrations, and corporate galas with bespoke fabrication.',
+              features: [
+                'Bespoke stage, entrance & table scenography',
+                'Technical lighting, sound & guest hospitality flow',
+                'End-to-end production management & personal planning'
+              ]
+            }
+          ]
+        },
+        gallery: {
+          tag: 'Visual Archive',
+          title: 'Curated Celebration Gallery',
+          bookFromLightbox: 'Book Similar Event',
+          filters: {
+            all: 'All',
+            weddings: 'Weddings',
+            proposals: 'Engagement & Proposals',
+            christenings: 'Christenings & Baptisms',
+            milestones: 'Milestone Celebrations',
+            galas: 'Corporate Galas'
+          },
+          items: [
+            { title: 'Candlelit Courtyard Wedding Dinner', caption: 'Warm tapers, ceramic tableware, and soft floral centerpieces.' },
+            { title: 'Private Engagement Proposal Setting', caption: 'Intimate evening styling designed around a personal story.' },
+            { title: 'Christening Family Reception', caption: 'Clean ivory linens, botanical accents, and welcoming table flow.' },
+            { title: 'Milestone Anniversary Table', caption: 'Celebratory evening atmosphere with tailored lighting balance.' },
+            { title: 'Evening Gala & Cocktail Lounge', caption: 'Polished hospitality presentation for guests and partners.' },
+            { title: 'Ceremony Arch & Floral Detail', caption: 'Seasonal stems arranged for natural movement and depth.' }
+          ]
+        },
+        estimator: {
+          tag: 'Approximate Calculator',
+          title: 'Rough Event Estimate Builder',
+          disclaimer: '<strong>Approximate estimate only:</strong> Figures shown here are preliminary ballparks and may change depending on guest count, venue, floral/lighting complexity, season, and custom requests. All remaining details are discussed personally during your consultation.',
+          typeLabel: 'Celebration Type',
+          tierLabel: 'Production Scope',
+          guestsLabel: 'Estimated Guests',
+          guestsSuffix: 'guests',
+          addonsLabel: 'Optional Enhancements (Approximate)',
+          badge: 'Approximate Ballpark',
+          rangeLabel: 'Estimated Range (Subject to Change)',
+          note: 'Final pricing may change based on venue, floral/lighting specs, guest count, season, and custom details—all discussed personally.',
+          bookBtn: 'Discuss This Estimate Personally',
+          types: [
+            { id: 'weddings', name: 'Weddings', mult: 1.2 },
+            { id: 'proposals', name: 'Engagement & Proposals', mult: 0.9 },
+            { id: 'christenings', name: 'Christenings & Baptisms', mult: 0.95 },
+            { id: 'milestones', name: 'Milestone Celebrations', mult: 1.0 },
+            { id: 'galas', name: 'Corporate Galas', mult: 1.15 }
+          ],
+          tiers: [
+            { id: 'intimate', name: 'Intimate Edit', base: 2400, perGuest: 14 },
+            { id: 'signature', name: 'Signature Production', base: 6800, perGuest: 24 },
+            { id: 'gala', name: 'Grand Gala & Custom', base: 11500, perGuest: 36 }
+          ],
+          addons: [
+            { id: 'floral', name: 'Extended Floral Styling', cost: 1400 },
+            { id: 'lighting', name: 'Architectural Lighting', cost: 1200 },
+            { id: 'coord', name: 'Extra On-Site Coordinators', cost: 750 },
+            { id: 'stationery', name: 'Printed Menus & Seating', cost: 650 }
+          ]
+        },
+        booking: {
+          badge: 'Personal Consultation',
+          title: 'Book an Event Consultation',
+          notice: 'Please note: Any figures or ideas discussed are approximate and may change depending on guest count, venue, floral/lighting specs, season, and custom requests. All remaining details are discussed personally.',
+          labelName: 'Your Name',
+          placeholderName: 'Mariam Hakobyan',
+          labelContact: 'Phone, Email or Messenger',
+          placeholderContact: '+374 10 48 92 10',
+          labelType: 'Celebration Type',
+          labelDate: 'Tentative Date',
+          labelNotes: 'Vision, Guest Count & Questions',
+          placeholderNotes: 'Share your rough guest count, venue ideas, or celebration type...',
+          submitBtn: 'Request Personal Consultation',
+          receiptBadge: 'Consultation Request Saved',
+          receiptHeading: 'We Have Recorded Your Request',
+          receiptFootnote: 'All pricing is approximate and may change; we will discuss your full vision, venue, and custom details personally.',
+          newRequestBtn: 'New Request'
+        },
+        footer: {
+          desc: 'Bespoke celebrations, refined scenography, and personal planning in Yerevan.',
+          contactHeading: 'Contact & Studio',
+          bookingHeading: 'Personal Consultation',
+          bookingNote: 'All estimates are approximate and may change; full details are discussed personally.',
+          bookBtn: 'Book Consultation',
+          copy: 'Atelier Vespera · Approximate estimates & sample details for personal consultation'
+        }
+      },
+
+      hy: {
+        pageTitle: 'Atelier Vespera — Միջոցառումների Դիզայն և Կազմակերպում',
+        brandSub: 'Միջոցառումների Դիզայն · Երևան',
+        nav: {
+          celebrations: 'Միջոցառումներ',
+          reel: 'Տեսահոլովակ',
+          packages: 'Փաթեթներ',
+          gallery: 'Պատկերասրահ',
+          estimator: 'Հաշվիչ',
+          book: 'Գրանցվել Զրույցի'
+        },
+        hero: {
+          badge: 'Անհատական Միջոցառումների Կազմակերպում',
+          title: 'Նրբաճաշակ Տոնակատարություններ՝ Ճշգրիտ Դիզայնով',
+          subtitle: 'Հարսանիքից, նշանդրեքից և կնունքից մինչև հոբելյանական երեկոներ ու կորպորատիվ գալա-միջոցառումներ՝ մենք համակարգում ենք միջավայրի, ծաղկային ձևավորման, լուսավորության և հյուրընկալության բոլոր մանրուքները։',
+          ctaPrimary: 'Սկսել Պլանավորումը',
+          ctaSecondary: 'Մոտավոր Հաշվիչ',
+          cardTitle: 'Ամբողջական Կազմակերպում',
+          cardSub: 'Հարսանիք · Նշանդրեք · Կնունք · Գալա',
+          stats: [
+            { value: '180+', label: 'Իրականացված տոն' },
+            { value: '100%', label: 'Անհատական հայեցակարգ' },
+            { value: '1:1', label: 'Անձնական ուղեկցում' }
+          ]
+        },
+        celebrations: {
+          tag: 'Միջոցառումների Ուղղություններ',
+          title: 'Մեր Հիմնական Միջոցառումները',
+          desc: 'Ձևավորման, լուսավորության և հյուրերի ընդունելության մտածված լուծումներ՝ յուրաքանչյուր առիթի համար։',
+          types: [
+            {
+              key: 'weddings',
+              title: 'Հարսանիք',
+              desc: 'Արարողության ձևավորում, տոնական սեղաններ, լուսային լուծումներ և ամբողջ օրվա համակարգում։'
+            },
+            {
+              key: 'proposals',
+              title: 'Նշանդրեք և Առաջարկ',
+              desc: 'Ջերմ ու առանձնահատուկ միջավայր, մոմերի ու ծաղիկների ձևավորում և ճշգրիտ կազմակերպում։'
+            },
+            {
+              key: 'christenings',
+              title: 'Կնունք',
+              desc: 'Լուսավոր ու ընտանեկան միջավայր՝ նուրբ դեկորով և հարմարավետ հյուրընկալությամբ։'
+            },
+            {
+              key: 'milestones',
+              title: 'Հոբելյանական Երեկոներ',
+              desc: 'Տարեդարձներ, հոբելյաններ և ընտանեկան հանդիպումներ՝ բարձր ճաշակով ու ջերմությամբ։'
+            },
+            {
+              key: 'galas',
+              title: 'Կորպորատիվ Երեկոներ',
+              desc: 'Բրենդային շնորհանդեսներ, գործարար ընթրիքներ և պաշտոնական ընդունելություններ։'
+            }
+          ]
+        },
+        reel: {
+          pill: 'Atmosphere Motion Reel · Կենդանի Նախադիտում',
+          title: 'Միջավայրի և Լույսի Կադրեր',
+          subtitle: 'Ընտրեք տեսարանը՝ շարժվող տեսանյութը դիտելու, դադարեցնելու կամ ձայնը կարգավորելու համար։',
+          pause: 'Դադար',
+          play: 'Միացնել',
+          muted: 'Առանց ձայնի',
+          unmuted: 'Ձայնով',
+          sourceVideo: 'HD Տեսանյութ',
+          sourceStream: 'Կենդանի Հոսք',
+          scenes: [
+            {
+              id: 'wedding',
+              tab: 'Հարսանիք',
+              badge: 'Տեսարան 01 · Հարսանիք',
+              caption: 'Տոնական սեղանների ձևավորում, մոմերի լույս և նուրբ ծաղկային կոմպոզիցիաներ։'
+            },
+            {
+              id: 'proposal',
+              tab: 'Նշանդրեք և Առաջարկ',
+              badge: 'Տեսարան 02 · Նշանդրեք և Առաջարկ',
+              caption: 'Առանձնահատուկ երեկոյան միջավայր՝ հանգիստ լույսով և բնական տարրերով։'
+            },
+            {
+              id: 'gala',
+              tab: 'Կորպորատիվ Երեկոներ',
+              badge: 'Տեսարան 03 · Կորպորատիվ Երեկոներ',
+              caption: 'Պաշտոնական ընդունելությունների միջավայր, հյուրընկալություն և հստակ ռիթմ։'
+            }
+          ]
+        },
+        packages: {
+          tag: 'Մոտավոր Փաթեթներ',
+          title: 'Կազմակերպման Ձևաչափեր',
+          subtitle: 'Նշված գները մոտավոր են և կարող են փոփոխվել՝ կախված հյուրերի քանակից, սրահից, ծաղկային և լուսային ծավալից, սեզոնից և անհատական պահանջներից։ Մնացած բոլոր մանրամասները քննարկվում են անձամբ։',
+          basePriceLabel: 'Մոտավոր սկսած՝',
+          detailsBtn: 'Մանրամասներ',
+          bookBtn: 'Գրանցվել Զրույցի',
+          closeBtn: 'Փակել',
+          disclaimer: 'Ուշադրություն․ նշված արժեքները մոտավոր են և կարող են փոփոխվել՝ կախված հյուրերի քանակից, վայրից, ձևավորման ծավալից, սեզոնից և անհատական մանրամասներից, որոնք քննարկում ենք անձամբ։',
+          items: [
+            {
+              id: 'intimate',
+              title: 'Առանձնահատուկ և Կամերային',
+              price: '$2,400',
+              summary: 'Հարմար է նշանդրեքի, առաջարկի, կնունքի կամ փոքր ընտանեկան առիթների համար։',
+              features: [
+                'Հայեցակարգ, գունային և ոճային գունապնակ',
+                'Ծաղկային և մոմային ձևավորման հիմնական լուծում',
+                'Օրվա ժամանակացույցի կազմում և համակարգում'
+              ]
+            },
+            {
+              id: 'signature',
+              title: 'Հիմնական Տոնակատարություն',
+              price: '$6,800',
+              summary: 'Ամբողջական դիզայն և կազմակերպում՝ հարսանիքի, կնունքի կամ հոբելյանական երեկոյի համար։',
+              features: [
+                'Սրահի գոտիավորում, սեղանների և արարողության դիզայն',
+                'Ծաղկային կոմպոզիցիաներ և լուսային լուծումների պլան',
+                'Թիմի ներկայություն և համակարգում ամբողջ միջոցառման ընթացքում'
+              ]
+            },
+            {
+              id: 'gala',
+              title: 'Գալա և Անհատական Բեմադրություն',
+              price: '$11,500',
+              summary: 'Մեծ մասշտաբի միջոցառումների և կորպորատիվ գալա-երեկոների լիարժեք կազմակերպում։',
+              features: [
+                'Անհատական կոնստրուկցիաներ, մուտքի և սրահի ձևավորում',
+                'Լուսային, տեխնիկական և հյուրերի սպասարկման համակարգում',
+                'Լիարժեք արտադրական կառավարում և անձնական քննարկումներ'
+              ]
+            }
+          ]
+        },
+        gallery: {
+          tag: 'Լուսանկարների Շարք',
+          title: 'Միջոցառումների Պատկերասրահ',
+          bookFromLightbox: 'Պատվիրել Նման Ձևաչափ',
+          filters: {
+            all: 'Բոլորը',
+            weddings: 'Հարսանիք',
+            proposals: 'Նշանդրեք և Առաջարկ',
+            christenings: 'Կնունք',
+            milestones: 'Հոբելյանական Երեկոներ',
+            galas: 'Կորպորատիվ Երեկոներ'
+          },
+          items: [
+            { title: 'Երեկոյան Հարսանեկան Ընթրիք', caption: 'Մոմերի լույս, նուրբ սպասք և ներդաշնակ ծաղկային ձևավորում։' },
+            { title: 'Առանձնահատուկ Առաջարկի Միջավայր', caption: 'Ջերմ երեկոյան դիզայն՝ ստեղծված անհատական պատմության շուրջ։' },
+            { title: 'Կնունքի Ընտանեկան Ընդունելություն', caption: 'Բաց երանգներ, նրբագեղ սեղաններ և հանգիստ մթնոլորտ։' },
+            { title: 'Հոբելյանական Երեկոյի Ձևավորում', caption: 'Խնամված լուսավորություն և հյուրերի հարմարավետ դասավորություն։' },
+            { title: 'Կորպորատիվ Գալա Միջավայր', caption: 'Ներկայանալի միջավայր գործընկերների և հյուրերի համար։' },
+            { title: 'Ծաղկային Կոմպոզիցիա և Դետալներ', caption: 'Սեզոնային ծաղիկների նուրբ համադրություն։' }
+          ]
+        },
+        estimator: {
+          tag: 'Մոտավոր Հաշվիչ',
+          title: 'Միջոցառման Նախնական Հաշվարկ',
+          disclaimer: '<strong>Միայն մոտավոր հաշվարկ․</strong> այստեղ ներկայացված թվերը նախնական են և կարող են փոփոխվել՝ կախված հյուրերի քանակից, սրահից, ձևավորման և լուսավորության բարդությունից, սեզոնից ու հատուկ պահանջներից։ Մնացած բոլոր մանրամասները քննարկում ենք անձամբ։',
+          typeLabel: 'Միջոցառման Տեսակը',
+          tierLabel: 'Կազմակերպման Ծավալը',
+          guestsLabel: 'Մոտավոր Հյուրերի Քանակը',
+          guestsSuffix: 'հյուր',
+          addonsLabel: 'Լրացուցիչ Տարբերակներ (Մոտավոր)',
+          badge: 'Մոտավոր Արժեք',
+          rangeLabel: 'Նախնական Միջակայք (Կարող է Փոփոխվել)',
+          note: 'Վերջնական գինը կարող է փոփոխվել՝ կախված սրահից, ձևավորումից, հյուրերի թվից և անհատական մանրամասներից․ ամեն ինչ քննարկում ենք անձամբ։',
+          bookBtn: 'Քննարկել Անձամբ',
+          types: [
+            { id: 'weddings', name: 'Հարսանիք', mult: 1.2 },
+            { id: 'proposals', name: 'Նշանդրեք և Առաջարկ', mult: 0.9 },
+            { id: 'christenings', name: 'Կնունք', mult: 0.95 },
+            { id: 'milestones', name: 'Հոբելյանական Երեկոներ', mult: 1.0 },
+            { id: 'galas', name: 'Կորպորատիվ Երեկոներ', mult: 1.15 }
+          ],
+          tiers: [
+            { id: 'intimate', name: 'Կամերային ձևաչափ', base: 2400, perGuest: 14 },
+            { id: 'signature', name: 'Հիմնական կազմակերպում', base: 6800, perGuest: 24 },
+            { id: 'gala', name: 'Գալա և հատուկ բեմադրություն', base: 11500, perGuest: 36 }
+          ],
+          addons: [
+            { id: 'floral', name: 'Լրացուցիչ ծաղկային ձևավորում', cost: 1400 },
+            { id: 'lighting', name: 'Լուսային լուծումներ', cost: 1200 },
+            { id: 'coord', name: 'Հավելյալ համակարգողներ', cost: 750 },
+            { id: 'stationery', name: 'Տպագրական դետալներ', cost: 650 }
+          ]
+        },
+        booking: {
+          badge: 'Անձնական Խորհրդատվություն',
+          title: 'Գրանցվել Անձնական Զրույցի',
+          notice: 'Նշենք, որ ցանկացած նախնական գին մոտավոր է և կարող է փոփոխվել՝ կախված հյուրերի քանակից, վայրից, ձևավորման և լուսավորության ծավալից, սեզոնից ու հատուկ պահանջներից։ Մնացած բոլոր մանրամասները քննարկում ենք անձամբ։',
+          labelName: 'Ձեր Անունը',
+          placeholderName: 'Մարիամ Հակոբյան',
+          labelContact: 'Հեռախոս, Էլ․ փոստ կամ Մեսենջեր',
+          placeholderContact: '+374 10 48 92 10',
+          labelType: 'Միջոցառման Տեսակը',
+          labelDate: 'Նախատեսվող Ամսաթիվը',
+          labelNotes: 'Գաղափարներ, Հյուրերի Քանակ և Հարցեր',
+          placeholderNotes: 'Գրեք հյուրերի մոտավոր քանակը, սրահի տարբերակները կամ ձեր հարցերը...',
+          submitBtn: 'Ուղարկել Հայտը',
+          receiptBadge: 'Հայտը Պահպանված Է',
+          receiptHeading: 'Ձեր Հայտը Գրանցված Է',
+          receiptFootnote: 'Բոլոր գները մոտավոր են և կարող են փոփոխվել․ մնացած մանրամասները կքննարկենք անձամբ։',
+          newRequestBtn: 'Նոր Հայտ'
+        },
+        footer: {
+          desc: 'Անհատական տոնակատարություններ, նրբաճաշակ դիզայն և անձնական մոտեցում Երևանում։',
+          contactHeading: 'Կապ և Հասցե',
+          bookingHeading: 'Անձնական Քննարկում',
+          bookingNote: 'Բոլոր հաշվարկները մոտավոր են և կարող են փոփոխվել․ մանրամասները քննարկվում են անձամբ։',
+          bookBtn: 'Գրանցվել Զրույցի',
+          copy: 'Atelier Vespera · Մոտավոր հաշվարկներ և նմուշային տվյալներ անձնական քննարկման համար'
+        }
+      },
+
+      ru: {
+        pageTitle: 'Atelier Vespera — Дизайн и Организация Мероприятий',
+        brandSub: 'Организация Событий · Ереван',
+        nav: {
+          celebrations: 'События',
+          reel: 'Видео-лента',
+          packages: 'Пакеты',
+          gallery: 'Галерея',
+          estimator: 'Калькулятор',
+          book: 'Записаться'
+        },
+        hero: {
+          badge: 'Авторский Дизайн и Продюсирование Событий',
+          title: 'Элегантные Торжества с Тонким Вкусом и Стилем',
+          subtitle: 'От камерных помолвок, предложений и крестин до свадеб, юбилеев и корпоративных гала-вечеров — мы продумываем оформление, свет, флористику и комфорт гостей.',
+          ctaPrimary: 'Обсудить Событие',
+          ctaSecondary: 'Примерный Расчёт',
+          cardTitle: 'Полный Цикл Организации',
+          cardSub: 'Свадьбы · Помолвки · Крестины · Гала',
+          stats: [
+            { value: '180+', label: 'Событий' },
+            { value: '100%', label: 'Индивидуальный проект' },
+            { value: '1-на-1', label: 'Личное ведение' }
+          ]
+        },
+        celebrations: {
+          tag: 'Форматы Торжеств',
+          title: 'Мероприятия, Которые Мы Создаём',
+          desc: 'Продуманная сценография, свет и координация для важных семейных дат и статусных встреч.',
+          types: [
+            {
+              key: 'weddings',
+              title: 'Свадьбы',
+              desc: 'Оформление церемонии, сервировка столов, световые сценарии и координация в день события.'
+            },
+            {
+              key: 'proposals',
+              title: 'Помолвка и Предложение',
+              desc: 'Уединённая атмосфера при свечах, флористика и точная организация важного момента.'
+            },
+            {
+              key: 'christenings',
+              title: 'Крестины',
+              desc: 'Светлый и спокойный семейный праздник с изысканным декором и заботой о гостях.'
+            },
+            {
+              key: 'milestones',
+              title: 'Юбилеи и Торжества',
+              desc: 'Юбилеи, памятные даты и семейные вечера в тёплой и статусной обстановке.'
+            },
+            {
+              key: 'galas',
+              title: 'Корпоративные Гала-Вечера',
+              desc: 'Презентации брендов, деловые ужины и приёмы с чёткой логистикой и подачей.'
+            }
+          ]
+        },
+        reel: {
+          pill: 'Atmosphere Motion Reel · Живое Превью',
+          title: 'Атмосферные Видео-Зарисовки',
+          subtitle: 'Переключайте сцены ниже, чтобы смотреть живое видео с управлением воспроизведением и звуком.',
+          pause: 'Пауза',
+          play: 'Воспроизвести',
+          muted: 'Без звука',
+          unmuted: 'Со звуком',
+          sourceVideo: 'HD Видео',
+          sourceStream: 'Живой Поток',
+          scenes: [
+            {
+              id: 'wedding',
+              tab: 'Свадьбы',
+              badge: 'Сцена 01 · Свадьбы',
+              caption: 'Свадебная сервировка, свет свечей и утончённые цветочные композиции.'
+            },
+            {
+              id: 'proposal',
+              tab: 'Помолвка и Предложение',
+              badge: 'Сцена 02 · Помолвка и Предложение',
+              caption: 'Камерный вечерний формат с мягким светом и продуманными деталями.'
+            },
+            {
+              id: 'gala',
+              tab: 'Корпоративные Гала-Вечера',
+              badge: 'Сцена 03 · Корпоративные Гала-Вечера',
+              caption: 'Элегантные вечерние приёмы, работа со светом и внимательный сервис.'
+            }
+          ]
+        },
+        packages: {
+          tag: 'Форматы Работы',
+          title: 'Пакеты Организации',
+          subtitle: 'Указанные суммы являются примерными ориентирами и могут меняться в зависимости от числа гостей, площадки, объёма флористики и света, сезона и индивидуальных пожеланий. Все остальные детали обсуждаются лично.',
+          basePriceLabel: 'Примерно от',
+          detailsBtn: 'Подробнее',
+          bookBtn: 'Записаться',
+          closeBtn: 'Закрыть',
+          disclaimer: 'Важно: указанные цены примерные и могут измениться в зависимости от количества гостей, площадки, флористики и света, сезона и индивидуальных деталей, которые мы обсуждаем лично.',
+          items: [
+            {
+              id: 'intimate',
+              title: 'Камерный Формат и Предложение',
+              price: '$2,400',
+              summary: 'Подходит для предложения руки и сердца, помолвки, крестин или камерного торжества.',
+              features: [
+                'Концепция, палитра и стилистический план',
+                'Флористическое и свечное оформление ключевой зоны',
+                'Тайминг дня и координация на площадке'
+              ]
+            },
+            {
+              id: 'signature',
+              title: 'Основной Пакет · Свадьба / Событие',
+              price: '$6,800',
+              summary: 'Комплексное оформление и организация свадьбы, крестин или юбилейного вечера.',
+              features: [
+                'Зонирование пространства, декор церемонии и столов',
+                'Флористика и план светового оформления',
+                'Присутствие и координация команды в течение дня'
+              ]
+            },
+            {
+              id: 'gala',
+              title: 'Гала-Формат и Индивидуальный Проект',
+              price: '$11,500',
+              summary: 'Масштабные торжества, сложные локации и корпоративные гала-вечера под ключ.',
+              features: [
+                'Индивидуальные конструкции, входная группа и декор зала',
+                'Световое, техническое сопровождение и работа с гостями',
+                'Полное продюсирование и личное обсуждение деталей'
+              ]
+            }
+          ]
+        },
+        gallery: {
+          tag: 'Подборка Событий',
+          title: 'Галерея Реализованных Идей',
+          bookFromLightbox: 'Заказать Похожий Формат',
+          filters: {
+            all: 'Все',
+            weddings: 'Свадьбы',
+            proposals: 'Помолвка и Предложение',
+            christenings: 'Крестины',
+            milestones: 'Юбилеи и Торжества',
+            galas: 'Корпоративные Гала-Вечера'
+          },
+          items: [
+            { title: 'Вечерний Свадебный Ужин', caption: 'Свет свечей, изысканная сервировка и цветочные композиции.' },
+            { title: 'Постановка Предложения Руки и Сердца', caption: 'Тёплая камерная атмосфера, созданная под личную историю.' },
+            { title: 'Семейный Приём на Крестины', caption: 'Светлый текстиль, деликатный декор и уютная рассадка.' },
+            { title: 'Юбилейный Вечер в Кругу Близких', caption: 'Мягкий свет и продуманное пространство для общения.' },
+            { title: 'Корпоративный Гала-Приём', caption: 'Статусная подача и аккуратная организация вечера.' },
+            { title: 'Флористические Акценты и Детали', caption: 'Сезонные цветы и фактуры в единой палитре.' }
+          ]
+        },
+        estimator: {
+          tag: 'Примерный Калькулятор',
+          title: 'Предварительный Расчёт Бюджета',
+          disclaimer: '<strong>Только примерный расчёт:</strong> суммы являются ориентировочными и могут меняться в зависимости от количества гостей, площадки, сложности флористики и света, сезона и особых пожеланий. Остальные детали обсуждаются лично на встрече.',
+          typeLabel: 'Тип Мероприятия',
+          tierLabel: 'Уровень Организации',
+          guestsLabel: 'Примерное Число Гостей',
+          guestsSuffix: 'гостей',
+          addonsLabel: 'Дополнительные Опции (Примерно)',
+          badge: 'Примерный Ориентир',
+          rangeLabel: 'Ориентировочный Диапазон (Может Измениться)',
+          note: 'Итоговая стоимость может измениться в зависимости от площадки, флористики, света, числа гостей и индивидуальных задач — всё обсуждаем лично.',
+          bookBtn: 'Обсудить Расчёт Лично',
+          types: [
+            { id: 'weddings', name: 'Свадьбы', mult: 1.2 },
+            { id: 'proposals', name: 'Помолвка и Предложение', mult: 0.9 },
+            { id: 'christenings', name: 'Крестины', mult: 0.95 },
+            { id: 'milestones', name: 'Юбилеи и Торжества', mult: 1.0 },
+            { id: 'galas', name: 'Корпоративные Гала-Вечера', mult: 1.15 }
+          ],
+          tiers: [
+            { id: 'intimate', name: 'Камерный формат', base: 2400, perGuest: 14 },
+            { id: 'signature', name: 'Основной формат', base: 6800, perGuest: 24 },
+            { id: 'gala', name: 'Гала и спецпроект', base: 11500, perGuest: 36 }
+          ],
+          addons: [
+            { id: 'floral', name: 'Расширенная флористика', cost: 1400 },
+            { id: 'lighting', name: 'Световое оформление', cost: 1200 },
+            { id: 'coord', name: 'Доп. координаторы', cost: 750 },
+            { id: 'stationery', name: 'Полиграфия и рассадка', cost: 650 }
+          ]
+        },
+        booking: {
+          badge: 'Личная Консультация',
+          title: 'Записаться на Консультацию',
+          notice: 'Обратите внимание: любые предварительные суммы примерные и могут меняться в зависимости от числа гостей, площадки, флористики и света, сезона и индивидуальных пожеланий. Все остальные детали обсуждаются лично.',
+          labelName: 'Ваше Имя',
+          placeholderName: 'Елена Петросян',
+          labelContact: 'Телефон, Email или Мессенджер',
+          placeholderContact: '+374 10 48 92 10',
+          labelType: 'Тип Мероприятия',
+          labelDate: 'Предполагаемая Дата',
+          labelNotes: 'Идеи, Число Гостей и Вопросы',
+          placeholderNotes: 'Укажите примерное число гостей, идеи площадки или формат события...',
+          submitBtn: 'Отправить Заявку',
+          receiptBadge: 'Заявка Сохранена',
+          receiptHeading: 'Заявка на Консультацию Принята',
+          receiptFootnote: 'Все цены примерные и могут измениться; остальные детали мы обсудим лично.',
+          newRequestBtn: 'Новая Заявка'
+        },
+        footer: {
+          desc: 'Индивидуальные торжества, сценография и личное сопровождение в Ереване.',
+          contactHeading: 'Контакты и Студия',
+          bookingHeading: 'Личное Обсуждение',
+          bookingNote: 'Все расчёты примерные и могут измениться; детали обсуждаются лично.',
+          bookBtn: 'Записаться',
+          copy: 'Atelier Vespera · Примерные расчёты и материалы для личной консультации'
+        }
+      }
+    };
+
+    let currentLang = 'en';
+    let currentSceneIdx = 0;
+    let currentGalleryFilter = 'all';
+    let selectedAddons = new Set(['floral']);
+    let activePackageId = null;
+    let usingStreamFallback = false;
+    let streamAnimId = null;
+
+    // Live Canvas MediaStream generator so even offline/firewalled browsers get real <video> motion
+    function startFallbackVideoStream(sceneIdx) {
+      const videoEl = document.getElementById('atmosphereVideo');
+      const canvasEl = document.getElementById('atmosphereFallbackCanvas');
+      const sourceLabel = document.getElementById('reelSourceMode');
+      if (streamAnimId) cancelAnimationFrame(streamAnimId);
+
+      usingStreamFallback = true;
+      canvasEl.classList.remove('hidden');
+      sourceLabel.textContent = SITE_DATA[currentLang].reel.sourceStream;
+
+      const ctx = canvasEl.getContext('2d');
+      const scene = REEL_SCENES[sceneIdx] || REEL_SCENES[0];
+      let t = 0;
+
+      function drawFrame() {
+        t += 0.025;
+        const w = canvasEl.width;
+        const h = canvasEl.height;
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#2A161C');
+        grad.addColorStop(0.55, scene.accent);
+        grad.addColorStop(1, '#1A1514');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Moving golden light waves & candle orbs
+        for (let i = 0; i < 6; i++) {
+          const cx = w * (0.2 + i * 0.12) + Math.sin(t + i) * 48;
+          const cy = h * (0.48 + Math.cos(t * 0.8 + i * 1.3) * 0.14);
+          const r = 70 + Math.sin(t * 1.4 + i) * 18;
+          const rad = ctx.createRadialGradient(cx, cy, 4, cx, cy, r);
+          rad.addColorStop(0, 'rgba(249, 247, 244, 0.72)');
+          rad.addColorStop(0.45, 'rgba(184, 138, 68, 0.34)');
+          rad.addColorStop(1, 'rgba(184, 138, 68, 0)');
+          ctx.fillStyle = rad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (typeof canvasEl.captureStream === 'function' && videoEl.srcObject !== canvasEl.captureStream(30)) {
+          try {
+            videoEl.srcObject = canvasEl.captureStream(30);
+            videoEl.play().catch(() => {});
+          } catch (err) {
+            // Keep canvas visible if stream capture is restricted
+          }
+        }
+        streamAnimId = requestAnimationFrame(drawFrame);
+      }
+
+      drawFrame();
+    }
+
+    function loadReelScene(index, autoPlay = true) {
+      currentSceneIdx = index;
+      const d = SITE_DATA[currentLang];
+      const scene = REEL_SCENES[index];
+      const sceneCopy = d.reel.scenes[index];
+      const videoEl = document.getElementById('atmosphereVideo');
+      const canvasEl = document.getElementById('atmosphereFallbackCanvas');
+      const sourceLabel = document.getElementById('reelSourceMode');
+
+      document.getElementById('reelActiveBadge').textContent = sceneCopy.badge;
+      document.getElementById('reelSceneCaption').textContent = sceneCopy.caption;
+
+      if (streamAnimId) cancelAnimationFrame(streamAnimId);
+      usingStreamFallback = false;
+      canvasEl.classList.add('hidden');
+      videoEl.srcObject = null;
+      videoEl.poster = scene.fallbackPoster;
+      videoEl.src = scene.videoUrl;
+      sourceLabel.textContent = d.reel.sourceVideo;
+
+      const onError = () => {
+        if (!usingStreamFallback) {
+          startFallbackVideoStream(index);
+        }
+      };
+
+      videoEl.onerror = onError;
+      videoEl.load();
+      if (autoPlay) {
+        videoEl.play().catch(() => {
+          startFallbackVideoStream(index);
+        });
+      }
+
+      // Check after short grace window if external video stalled
+      setTimeout(() => {
+        if (!usingStreamFallback && videoEl.readyState === 0) {
+          startFallbackVideoStream(index);
+        }
+      }, 1400);
+
+      renderReelSceneButtons();
+      syncReelControlLabels();
+    }
+
+    function syncReelControlLabels() {
+      const d = SITE_DATA[currentLang];
+      const videoEl = document.getElementById('atmosphereVideo');
+      document.getElementById('reelPlayPauseLabel').textContent = videoEl.paused ? d.reel.play : d.reel.pause;
+      document.getElementById('reelMuteLabel').textContent = videoEl.muted ? d.reel.muted : d.reel.unmuted;
+    }
+
+    function renderReelSceneButtons() {
+      const d = SITE_DATA[currentLang];
+      const container = document.getElementById('reelSceneButtons');
+      container.innerHTML = d.reel.scenes
+        .map((sc, idx) => {
+          const active = idx === currentSceneIdx;
+          return `
+            <button
+              type="button"
+              data-scene-idx="${idx}"
+              class="scene-switch-btn min-h-[44px] rounded-xl border px-3.5 py-2.5 text-xs font-semibold text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                active
+                  ? 'bg-[#6E2233] text-white border-[#6E2233]'
+                  : 'bg-white hover:bg-[#F3EEE6] text-[#1A1514] border-[#D8C7AE]'
+              }"
+            >
+              <span class="truncate">${sc.tab}</span>
+              <span class="text-[11px] shrink-0 ${active ? 'text-[#F3DFC1]' : 'text-[#B88A44]'}">▶</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.scene-switch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.sceneIdx);
+          loadReelScene(idx, true);
+        });
+      });
+    }
+
+    function renderCelebrations(d) {
+      document.getElementById('celebTag').textContent = d.celebrations.tag;
+      document.getElementById('celebTitle').textContent = d.celebrations.title;
+      document.getElementById('celebDesc').textContent = d.celebrations.desc;
+
+      document.getElementById('celebrationsGrid').innerHTML = d.celebrations.types
+        .map(
+          (item, i) => `
+          <article class="luxury-card rounded-2xl bg-white border border-[#E6DDD0] p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <span class="inline-flex w-7 h-7 rounded-full bg-[#F9F7F4] border border-[#D8C7AE] text-[#6E2233] text-xs font-bold items-center justify-center">
+                0${i + 1}
+              </span>
+              <h3 class="font-display text-xl font-semibold text-[#1A1514] leading-snug">${item.title}</h3>
+              <p class="text-xs text-[#5E534F] leading-relaxed">${item.desc}</p>
+            </div>
+            <button
+              type="button"
+              data-select-type="${item.key}"
+              class="celeb-book-trigger min-h-[38px] rounded-xl bg-[#F9F7F4] hover:bg-[#EFE9DF] border border-[#D8C7AE] text-[#6E2233] text-xs font-semibold px-3 py-1.5 text-left transition-colors cursor-pointer"
+            >
+              ${d.nav.book} →
+            </button>
+          </article>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.celeb-book-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBookingModal(btn.dataset.selectType);
+        });
+      });
+    }
+
+    function renderPackages(d) {
+      const p = d.packages;
+      document.getElementById('pkgTag').textContent = p.tag;
+      document.getElementById('pkgTitle').textContent = p.title;
+      document.getElementById('pkgSubtitle').textContent = p.subtitle;
+
+      document.getElementById('packagesGrid').innerHTML = p.items
+        .map(
+          (item) => `
+          <article class="luxury-card rounded-3xl bg-white border border-[#E6DDD0] p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#B88A44]">${p.basePriceLabel}</p>
+              <p class="font-display text-3xl sm:text-4xl font-semibold text-[#1A1514]">${item.price}</p>
+              <h3 class="font-display text-2xl font-semibold text-[#1A1514] leading-snug">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-[#5E534F] leading-relaxed">${item.summary}</p>
+              <ul class="space-y-1.5 pt-1 text-xs text-[#1A1514]">
+                ${item.features.map((f) => `<li class="flex items-start gap-2"><span class="text-[#B88A44] font-bold">✦</span><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-[#E6DDD0]">
+              <button
+                type="button"
+                data-pkg-id="${item.id}"
+                class="open-pkg-modal min-h-[42px] rounded-xl bg-[#F9F7F4] hover:bg-[#EFE9DF] border border-[#D8C7AE] text-[#1A1514] text-xs font-semibold px-3 py-2 cursor-pointer"
+              >
+                ${p.detailsBtn}
+              </button>
+              <button
+                type="button"
+                data-open-booking
+                class="min-h-[42px] rounded-xl bg-[#6E2233] hover:bg-[#571A28] text-white text-xs font-semibold px-3 py-2 cursor-pointer"
+              >
+                ${p.bookBtn}
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.open-pkg-modal').forEach((btn) => {
+        btn.addEventListener('click', () => openPackageModal(btn.dataset.pkgId));
+      });
+      bindBookingButtons();
+    }
+
+    function renderGallery(d) {
+      const g = d.gallery;
+      document.getElementById('galTag').textContent = g.tag;
+      document.getElementById('galTitle').textContent = g.title;
+
+      const filterKeys = ['all', 'weddings', 'proposals', 'christenings', 'milestones', 'galas'];
+      document.getElementById('galleryFilterBar').innerHTML = filterKeys
+        .map((key) => {
+          const active = currentGalleryFilter === key;
+          return `
+            <button
+              type="button"
+              data-gal-filter="${key}"
+              class="gal-filter-btn min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                active
+                  ? 'bg-[#6E2233] text-white border-[#6E2233]'
+                  : 'bg-[#F9F7F4] hover:bg-[#EFE9DF] text-[#1A1514] border-[#D8C7AE]'
+              }"
+            >
+              ${g.filters[key]}
+            </button>
+          `;
+        })
+        .join('');
+
+      const rows = GALLERY_MEDIA.map((media, idx) => ({
+        ...media,
+        index: idx,
+        ...g.items[idx]
+      })).filter((item) => currentGalleryFilter === 'all' || item.category === currentGalleryFilter);
+
+      document.getElementById('galleryGrid').innerHTML = rows
+        .map(
+          (item) => `
+          <button
+            type="button"
+            data-lb-idx="${item.index}"
+            class="luxury-card group rounded-2xl overflow-hidden bg-[#F9F7F4] border border-[#E6DDD0] text-left flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#F9F7F4]">
+              <img
+                src="${item.img}"
+                onerror="this.src='https://placehold.co/800x600/F9F7F4/6E2233?text=Atelier+Vespera'"
+                alt="${item.title}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4 space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#B88A44]">${g.filters[item.category]}</span>
+              <h3 class="font-display text-lg font-semibold text-[#1A1514] group-hover:text-[#6E2233] transition-colors">${item.title}</h3>
+              <p class="text-xs text-[#5E534F] line-clamp-2">${item.caption}</p>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.gal-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentGalleryFilter = btn.dataset.galFilter;
+          renderGallery(SITE_DATA[currentLang]);
+        });
+      });
+
+      document.querySelectorAll('[data-lb-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.lbIdx)));
+      });
+    }
+
+    function renderEstimator(d) {
+      const est = d.estimator;
+      document.getElementById('estTag').textContent = est.tag;
+      document.getElementById('estTitle').textContent = est.title;
+      document.getElementById('estDisclaimer').innerHTML = est.disclaimer;
+      document.getElementById('estTypeLabel').textContent = est.typeLabel;
+      document.getElementById('estTierLabel').textContent = est.tierLabel;
+      document.getElementById('estGuestsLabel').textContent = est.guestsLabel;
+      document.getElementById('estAddonsLabel').textContent = est.addonsLabel;
+      document.getElementById('estResultBadge').textContent = est.badge;
+      document.getElementById('estResultLabel').textContent = est.rangeLabel;
+      document.getElementById('estResultNote').textContent = est.note;
+      document.getElementById('estBookBtnText').textContent = est.bookBtn;
+
+      const typeSelect = document.getElementById('estEventType');
+      const prevType = typeSelect.value || 'weddings';
+      typeSelect.innerHTML = est.types.map((t) => `<option value="${t.id}">${t.name}</option>`).join('');
+      typeSelect.value = prevType;
+
+      const tierSelect = document.getElementById('estTierSelect');
+      const prevTier = tierSelect.value || 'signature';
+      tierSelect.innerHTML = est.tiers.map((tr) => `<option value="${tr.id}">${tr.name}</option>`).join('');
+      tierSelect.value = prevTier;
+
+      document.getElementById('estAddonsList').innerHTML = est.addons
+        .map((ad) => {
+          const checked = selectedAddons.has(ad.id);
+          return `
+            <label class="flex items-center justify-between gap-2 rounded-xl bg-[#F9F7F4] border border-[#D8C7AE] px-3 py-2.5 min-h-[42px] cursor-pointer">
+              <span class="flex items-center gap-2 text-[#1A1514] font-medium">
+                <input type="checkbox" data-addon-id="${ad.id}" ${checked ? 'checked' : ''} class="addon-chk accent-[#6E2233]" />
+                <span>${ad.name}</span>
+              </span>
+              <span class="font-semibold text-[#6E2233] shrink-0">+$${ad.cost.toLocaleString()}</span>
+            </label>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.addon-chk').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const id = chk.dataset.addonId;
+          if (chk.checked) selectedAddons.add(id);
+          else selectedAddons.delete(id);
+          recalculateEstimate();
+        });
+      });
+
+      recalculateEstimate();
+    }
+
+    function recalculateEstimate() {
+      const est = SITE_DATA[currentLang].estimator;
+      const guests = Number(document.getElementById('estGuestsRange').value || 120);
+      document.getElementById('estGuestsValue').textContent = `${guests} ${est.guestsSuffix}`;
+
+      const typeObj = est.types.find((t) => t.id === document.getElementById('estEventType').value) || est.types[0];
+      const tierObj = est.tiers.find((tr) => tr.id === document.getElementById('estTierSelect').value) || est.tiers[1];
+
+      let addonsSum = 0;
+      est.addons.forEach((ad) => {
+        if (selectedAddons.has(ad.id)) addonsSum += ad.cost;
+      });
+
+      const baseRaw = (tierObj.base + guests * tierObj.perGuest) * typeObj.mult + addonsSum;
+      const low = Math.round((baseRaw * 0.92) / 100) * 100;
+      const high = Math.round((baseRaw * 1.14) / 100) * 100;
+
+      document.getElementById('estTotalDisplay').textContent = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+    }
+
+    function openPackageModal(pkgId) {
+      const p = SITE_DATA[currentLang].packages;
+      const item = p.items.find((x) => x.id === pkgId);
+      if (!item) return;
+
+      activePackageId = pkgId;
+      document.getElementById('pkgModalPrice').textContent = `${p.basePriceLabel} ${item.price}`;
+      document.getElementById('pkgModalTitle').textContent = item.title;
+      document.getElementById('pkgModalSummary').textContent = item.summary;
+      document.getElementById('pkgModalFeatures').innerHTML = item.features
+        .map((f) => `<li class="flex items-start gap-2"><span class="text-[#B88A44] font-bold">✦</span><span>${f}</span></li>`)
+        .join('');
+      document.getElementById('pkgModalDisclaimer').textContent = p.disclaimer;
+      document.getElementById('pkgModalCloseBtn').textContent = p.closeBtn;
+      document.getElementById('pkgModalBookBtn').textContent = p.bookBtn;
+
+      const modal = document.getElementById('packageModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closePackageModal() {
+      activePackageId = null;
+      const modal = document.getElementById('packageModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockScrollIfNoModal();
+    }
+
+    function openLightbox(idx) {
+      const g = SITE_DATA[currentLang].gallery;
+      const media = GALLERY_MEDIA[idx];
+      const text = g.items[idx];
+      if (!media || !text) return;
+
+      document.getElementById('lbCategory').textContent = g.filters[media.category];
+      document.getElementById('lbTitle').textContent = text.title;
+      const img = document.getElementById('lbImage');
+      img.src = media.img;
+      img.alt = text.title;
+      document.getElementById('lbCaption').textContent = text.caption;
+      document.getElementById('lbBookBtn').textContent = g.bookFromLightbox;
+      document.getElementById('lbBookBtn').dataset.preselectType = media.category;
+
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightboxModal() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockScrollIfNoModal();
+    }
+
+    function openBookingModal(preselectType) {
+      const b = SITE_DATA[currentLang].booking;
+      const types = SITE_DATA[currentLang].estimator.types;
+
+      document.getElementById('bookBadge').textContent = b.badge;
+      document.getElementById('bookTitle').textContent = b.title;
+      document.getElementById('bookPricingNotice').textContent = b.notice;
+      document.getElementById('bLabelName').textContent = b.labelName;
+      document.getElementById('bName').placeholder = b.placeholderName;
+      document.getElementById('bLabelContact').textContent = b.labelContact;
+      document.getElementById('bContact').placeholder = b.placeholderContact;
+      document.getElementById('bLabelType').textContent = b.labelType;
+      document.getElementById('bLabelDate').textContent = b.labelDate;
+      document.getElementById('bLabelNotes').textContent = b.labelNotes;
+      document.getElementById('bNotes').placeholder = b.placeholderNotes;
+      document.getElementById('bSubmitBtn').textContent = b.submitBtn;
+
+      const sel = document.getElementById('bEventType');
+      sel.innerHTML = types.map((t) => `<option value="${t.id}">${t.name}</option>`).join('');
+      if (preselectType && types.some((t) => t.id === preselectType)) {
+        sel.value = preselectType;
+      } else {
+        sel.value = document.getElementById('estEventType').value || 'weddings';
+      }
+
+      const dateInput = document.getElementById('bEventDate');
+      if (!dateInput.value) {
+        const nextMonth = new Date(Date.now() + 14 * 86400000);
+        dateInput.value = nextMonth.toISOString().split('T')[0];
+      }
+
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('bookingReceipt').classList.add('hidden');
+
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockScrollIfNoModal();
+    }
+
+    function unlockScrollIfNoModal() {
+      const anyOpen =
+        !document.getElementById('packageModal').classList.contains('hidden') ||
+        !document.getElementById('lightboxModal').classList.contains('hidden') ||
+        !document.getElementById('bookingModal').classList.contains('hidden');
+      if (!anyOpen) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function bindBookingButtons() {
+      document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+        btn.onclick = () => {
+          document.getElementById('mobileDrawer').classList.add('hidden');
+          openBookingModal();
+        };
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = SITE_DATA[lang] ? lang : 'en';
+      const d = SITE_DATA[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById('pageTitle').textContent = d.pageTitle;
+      document.getElementById('brandSub').textContent = d.brandSub;
+
+      document.getElementById('navCelebrations').textContent = d.nav.celebrations;
+      document.getElementById('navReel').textContent = d.nav.reel;
+      document.getElementById('navPackages').textContent = d.nav.packages;
+      document.getElementById('navGallery').textContent = d.nav.gallery;
+      document.getElementById('navEstimator').textContent = d.nav.estimator;
+      document.getElementById('headerBookBtn').textContent = d.nav.book;
+
+      document.getElementById('mNavCelebrations').textContent = d.nav.celebrations;
+      document.getElementById('mNavReel').textContent = d.nav.reel;
+      document.getElementById('mNavPackages').textContent = d.nav.packages;
+      document.getElementById('mNavGallery').textContent = d.nav.gallery;
+      document.getElementById('mNavEstimator').textContent = d.nav.estimator;
+      document.getElementById('mobileBookBtn').textContent = d.nav.book;
+
+      document.getElementById('heroBadge').textContent = d.hero.badge;
+      document.getElementById('heroTitle').textContent = d.hero.title;
+      document.getElementById('heroSubtitle').textContent = d.hero.subtitle;
+      document.getElementById('heroCtaPrimary').textContent = d.hero.ctaPrimary;
+      document.getElementById('heroCtaSecondary').textContent = d.hero.ctaSecondary;
+      document.getElementById('heroCardTitle').textContent = d.hero.cardTitle;
+      document.getElementById('heroCardSub').textContent = d.hero.cardSub;
+      document.getElementById('heroStats').innerHTML = d.hero.stats
+        .map(
+          (st) => `
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-semibold text-[#1A1514]">${st.value}</p>
+            <p class="text-xs text-[#5E534F] mt-0.5">${st.label}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('reelPillText').textContent = d.reel.pill;
+      document.getElementById('reelTitle').textContent = d.reel.title;
+      document.getElementById('reelSubtitle').textContent = d.reel.subtitle;
+      document.getElementById('reelActiveBadge').textContent = d.reel.scenes[currentSceneIdx].badge;
+      document.getElementById('reelSceneCaption').textContent = d.reel.scenes[currentSceneIdx].caption;
+      document.getElementById('reelSourceMode').textContent = usingStreamFallback ? d.reel.sourceStream : d.reel.sourceVideo;
+
+      renderReelSceneButtons();
+      syncReelControlLabels();
+      renderCelebrations(d);
+      renderPackages(d);
+      renderGallery(d);
+      renderEstimator(d);
+
+      document.getElementById('footerDesc').textContent = d.footer.desc;
+      document.getElementById('footerContactHeading').textContent = d.footer.contactHeading;
+      document.getElementById('footerBookingHeading').textContent = d.footer.bookingHeading;
+      document.getElementById('footerBookingNote').textContent = d.footer.bookingNote;
+      document.getElementById('footerBookBtn').textContent = d.footer.bookBtn;
+      document.getElementById('footerCopy').innerHTML = `&copy; <span id="yearNow">${new Date().getFullYear()}</span> ${d.footer.copy}`;
+    }
+
+    function initEvents() {
+      document.getElementById('langSelect').addEventListener('change', (e) => {
+        applyLanguage(e.target.value);
+      });
+
+      const mBtn = document.getElementById('mobileMenuBtn');
+      const mDrawer = document.getElementById('mobileDrawer');
+      mBtn.addEventListener('click', () => {
+        mDrawer.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.m-link').forEach((a) => {
+        a.addEventListener('click', () => mDrawer.classList.add('hidden'));
+      });
+
+      const videoEl = document.getElementById('atmosphereVideo');
+      document.getElementById('reelPlayPauseBtn').addEventListener('click', () => {
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+        } else {
+          videoEl.pause();
+        }
+        syncReelControlLabels();
+      });
+
+      document.getElementById('reelMuteBtn').addEventListener('click', () => {
+        videoEl.muted = !videoEl.muted;
+        syncReelControlLabels();
+      });
+
+      videoEl.addEventListener('play', syncReelControlLabels);
+      videoEl.addEventListener('pause', syncReelControlLabels);
+
+      document.getElementById('estEventType').addEventListener('change', recalculateEstimate);
+      document.getElementById('estTierSelect').addEventListener('change', recalculateEstimate);
+      document.getElementById('estGuestsRange').addEventListener('input', recalculateEstimate);
+
+      document.getElementById('estBookBtn').addEventListener('click', () => {
+        openBookingModal(document.getElementById('estEventType').value);
+      });
+
+      document.getElementById('closePkgModal').addEventListener('click', closePackageModal);
+      document.getElementById('pkgModalCloseBtn').addEventListener('click', closePackageModal);
+      document.getElementById('pkgModalBookBtn').addEventListener('click', () => {
+        closePackageModal();
+        openBookingModal();
+      });
+
+      document.getElementById('closeLightboxModal').addEventListener('click', closeLightboxModal);
+      document.getElementById('lbBookBtn').addEventListener('click', (e) => {
+        const pre = e.currentTarget.dataset.preselectType;
+        closeLightboxModal();
+        openBookingModal(pre);
+      });
+
+      document.getElementById('closeBookingModal').addEventListener('click', closeBookingModal);
+      document.getElementById('receiptNewBtn').addEventListener('click', () => {
+        document.getElementById('bookingReceipt').classList.add('hidden');
+        document.getElementById('bookingForm').classList.remove('hidden');
+      });
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const b = SITE_DATA[currentLang].booking;
+        const estTypes = SITE_DATA[currentLang].estimator.types;
+        const typeObj = estTypes.find((t) => t.id === document.getElementById('bEventType').value) || estTypes[0];
+        const nameVal = document.getElementById('bName').value.trim();
+        const contactVal = document.getElementById('bContact').value.trim();
+        const dateVal = document.getElementById('bEventDate').value;
+        const notesVal = document.getElementById('bNotes').value.trim();
+        const approxRange = document.getElementById('estTotalDisplay').textContent;
+
+        document.getElementById('receiptBadge').textContent = b.receiptBadge;
+        document.getElementById('receiptHeading').textContent = b.receiptHeading;
+        document.getElementById('receiptFootnote').textContent = b.receiptFootnote;
+        document.getElementById('receiptNewBtn').textContent = b.newRequestBtn;
+
+        document.getElementById('receiptSummary').innerHTML = `
+          <p><strong>${b.labelName}:</strong> ${nameVal} (${contactVal})</p>
+          <p><strong>${b.labelType}:</strong> ${typeObj.name}</p>
+          <p><strong>${b.labelDate}:</strong> ${dateVal}</p>
+          <p><strong>${SITE_DATA[currentLang].estimator.badge}:</strong> ${approxRange}</p>
+          ${notesVal ? `<p><strong>${b.labelNotes}:</strong> ${notesVal}</p>` : ''}
+        `;
+
+        document.getElementById('bookingForm').classList.add('hidden');
+        document.getElementById('bookingReceipt').classList.remove('hidden');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePackageModal();
+          closeLightboxModal();
+          closeBookingModal();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initEvents();
+      applyLanguage(document.getElementById('langSelect').value);
+      loadReelScene(0, true);
+    });
+  </script>
+</body>
+</html>
