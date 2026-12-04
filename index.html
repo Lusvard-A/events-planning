@@ -143,7 +143,7 @@
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.4rem;
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--taupe);
@@ -236,14 +236,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
+      min-height: 42px;
       border-radius: 0.875rem;
       background-color: var(--silk);
       color: var(--charcoal);
       border: 1px solid var(--border-gold);
       font-size: 0.8125rem;
       font-weight: 600;
-      padding: 0.55rem 1.15rem;
+      padding: 0.5rem 1.1rem;
       text-decoration: none;
       cursor: pointer;
       transition: background-color 0.18s ease;
@@ -325,14 +325,14 @@
       }
     }
 
-    /* Hero */
+    /* 1. Intro Hero with Short Video */
     .hero-section {
       padding: 2.25rem 0 3.25rem;
     }
 
     @media (min-width: 640px) {
       .hero-section {
-        padding: 3.5rem 0 4rem;
+        padding: 3.25rem 0 3.75rem;
       }
     }
 
@@ -349,10 +349,10 @@
         gap: 2.5rem;
       }
       .hero-copy {
-        grid-column: span 7 / span 7;
+        grid-column: span 6 / span 6;
       }
       .hero-visual {
-        grid-column: span 5 / span 5;
+        grid-column: span 6 / span 6;
       }
     }
 
@@ -389,13 +389,13 @@
 
     @media (min-width: 640px) {
       .hero-h1 {
-        font-size: 3.1rem;
+        font-size: 3rem;
       }
     }
 
     @media (min-width: 1024px) {
       .hero-h1 {
-        font-size: 3.35rem;
+        font-size: 3.25rem;
       }
     }
 
@@ -405,12 +405,6 @@
       line-height: 1.65;
       color: var(--taupe);
       max-width: 42rem;
-    }
-
-    @media (min-width: 640px) {
-      .hero-sub {
-        font-size: 1rem;
-      }
     }
 
     .hero-cta-row {
@@ -424,15 +418,15 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
-      margin-top: 1.65rem;
-      padding-top: 1.35rem;
+      margin-top: 1.6rem;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--border);
-      max-width: 32rem;
+      max-width: 30rem;
     }
 
     .stat-num {
       display: block;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 700;
       line-height: 1.1;
       color: var(--charcoal);
@@ -452,34 +446,69 @@
       padding: 0.875rem;
     }
 
-    .hero-img-box {
+    .hero-video-box {
       position: relative;
       border-radius: 1rem;
       overflow: hidden;
-      aspect-ratio: 4 / 4.3;
-      background-color: var(--silk);
+      aspect-ratio: 16 / 10;
+      background-color: var(--charcoal);
+      border: 1px solid var(--border-gold);
     }
 
-    .hero-img-box img {
+    .hero-video-box video,
+    .hero-video-box canvas {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .hero-caption-bar {
-      position: absolute;
-      left: 0.75rem;
-      right: 0.75rem;
-      bottom: 0.75rem;
-      border-radius: 0.75rem;
-      background-color: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-gold);
+    .hero-video-bar {
+      margin-top: 0.75rem;
+      border-radius: 0.85rem;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
       padding: 0.7rem 0.9rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.75rem;
+    }
+
+    /* 2. Photo + Text Editorial Spotlight */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .spotlight-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2.5rem;
+      }
+      .spotlight-photo-col {
+        grid-column: span 6 / span 6;
+      }
+      .spotlight-text-col {
+        grid-column: span 6 / span 6;
+      }
+    }
+
+    .spotlight-photo-card {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background-color: #FFFFFF;
+      aspect-ratio: 4 / 3;
+    }
+
+    .spotlight-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .section-tag {
@@ -508,9 +537,106 @@
     .section-lead {
       margin: 0.5rem 0 0;
       font-size: 0.9375rem;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--taupe);
       max-width: 44rem;
+    }
+
+    /* 3. Three-Photo Event Slideshow */
+    .slideshow-shell {
+      margin-top: 1.75rem;
+      border-radius: 1.5rem;
+      background-color: var(--silk);
+      border: 1px solid var(--border-gold);
+      padding: 0.875rem;
+    }
+
+    @media (min-width: 640px) {
+      .slideshow-shell {
+        padding: 1.25rem;
+      }
+    }
+
+    .slideshow-stage {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background-color: var(--silk-dark);
+      border: 1px solid var(--border-gold);
+    }
+
+    .slideshow-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-counter {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-gold);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .slideshow-footer {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .slideshow-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .slide-dot-btn {
+      min-height: 34px;
+      border-radius: 999px;
+      padding: 0 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border-gold);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .slide-dot-btn.active {
+      background-color: var(--burgundy);
+      color: #FFFFFF;
+      border-color: var(--burgundy);
+    }
+
+    .slide-dot-btn:not(.active) {
+      background-color: #FFFFFF;
+      color: var(--charcoal);
+    }
+
+    .slide-dot-btn:not(.active):hover {
+      background-color: var(--silk-dark);
+    }
+
+    .slide-arrows {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     /* Cards & Grids */
@@ -556,127 +682,6 @@
       gap: 0.75rem;
     }
 
-    /* Motion Reel */
-    .reel-header {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .reel-header {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-      }
-    }
-
-    .reel-shell {
-      border-radius: 1.5rem;
-      background-color: var(--silk);
-      border: 1px solid var(--border-gold);
-      padding: 0.875rem;
-    }
-
-    @media (min-width: 640px) {
-      .reel-shell {
-        padding: 1.25rem;
-      }
-    }
-
-    .reel-stage {
-      position: relative;
-      border-radius: 1rem;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      background-color: var(--charcoal);
-      border: 1px solid var(--border-gold);
-    }
-
-    .reel-stage video,
-    .reel-stage canvas {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .reel-badge {
-      position: absolute;
-      top: 0.75rem;
-      left: 0.75rem;
-      pointer-events: none;
-      border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--border-gold);
-      padding: 0.25rem 0.75rem;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      color: var(--charcoal);
-    }
-
-    .reel-caption-bar {
-      position: absolute;
-      left: 0.75rem;
-      right: 0.75rem;
-      bottom: 0.75rem;
-      pointer-events: none;
-      border-radius: 0.75rem;
-      background-color: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--border-gold);
-      padding: 0.65rem 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    @media (min-width: 640px) {
-      .reel-caption-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .reel-scenes-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
-      margin-top: 0.9rem;
-    }
-
-    @media (min-width: 640px) {
-      .reel-scenes-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .scene-btn {
-      text-align: left;
-      border-radius: 0.875rem;
-      padding: 0.75rem 0.9rem;
-      border: 1px solid var(--border-gold);
-      cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .scene-btn.active {
-      background-color: var(--burgundy);
-      color: #FFFFFF;
-      border-color: var(--burgundy);
-    }
-
-    .scene-btn:not(.active) {
-      background-color: #FFFFFF;
-      color: var(--charcoal);
-    }
-
-    .scene-btn:not(.active):hover {
-      background-color: var(--silk-dark);
-    }
-
-    /* Packages */
     .packages-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -709,7 +714,6 @@
       color: var(--taupe);
     }
 
-    /* Gallery */
     .gallery-header {
       display: flex;
       flex-direction: column;
@@ -1035,10 +1039,10 @@
       </a>
 
       <nav aria-label="Primary navigation" class="desktop-nav">
+        <a id="navStory" href="#story-block">Editorial</a>
+        <a id="navSlideshow" href="#slideshow">Slideshow</a>
         <a id="navCelebrations" href="#celebrations">Celebrations</a>
-        <a id="navReel" href="#reel">Motion Reel</a>
         <a id="navPackages" href="#packages">Packages</a>
-        <a id="navGallery" href="#gallery">Gallery</a>
         <a id="navEstimator" href="#estimator">Estimator</a>
       </nav>
 
@@ -1070,10 +1074,10 @@
     <div id="mobileDrawer" class="hidden">
       <div class="container">
         <div class="mobile-nav-list">
+          <a id="mNavStory" href="#story-block" class="m-link">Editorial</a>
+          <a id="mNavSlideshow" href="#slideshow" class="m-link">Slideshow</a>
           <a id="mNavCelebrations" href="#celebrations" class="m-link">Celebrations</a>
-          <a id="mNavReel" href="#reel" class="m-link">Motion Reel</a>
           <a id="mNavPackages" href="#packages" class="m-link">Packages</a>
-          <a id="mNavGallery" href="#gallery" class="m-link">Gallery</a>
           <a id="mNavEstimator" href="#estimator" class="m-link">Estimator</a>
         </div>
         <button type="button" data-open-booking class="btn-primary" style="width:100%;min-height:44px;">
@@ -1084,7 +1088,7 @@
   </header>
 
   <main id="top" style="flex:1;">
-    <!-- Hero Section -->
+    <!-- 1. INTRO WITH SHORT VIDEO -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -1105,8 +1109,8 @@
             <button type="button" data-open-booking class="btn-primary" style="min-height:46px;padding:0.65rem 1.4rem;">
               <span id="heroCtaPrimary">Plan Your Event</span>
             </button>
-            <a id="heroCtaSecondary" href="#estimator" class="btn-secondary">
-              Approximate Estimator
+            <a id="heroCtaSecondary" href="#slideshow" class="btn-secondary">
+              Explore Slideshow
             </a>
           </div>
 
@@ -1115,20 +1119,90 @@
 
         <div class="hero-visual">
           <div class="hero-frame">
-            <div class="hero-img-box">
-              <img
-                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80"
-                onerror="this.src='https://placehold.co/800x860/F9F7F4/6E2233?text=Atelier+Vespera'"
-                alt="Candlelit luxury reception table with floral styling"
-              />
-              <div class="hero-caption-bar">
-                <div style="min-width:0;">
-                  <p id="heroCardTitle" style="margin:0;font-size:0.75rem;font-weight:700;color:var(--charcoal);">Full-Service Event Production</p>
-                  <p id="heroCardSub" style="margin:0.1rem 0 0;font-size:0.6875rem;color:var(--taupe);">Weddings · Proposals · Christenings · Galas</p>
-                </div>
-                <span style="flex-shrink:0;border-radius:999px;background:var(--silk);border:1px solid var(--gold);color:var(--burgundy);font-size:0.625rem;font-weight:700;padding:0.25rem 0.6rem;">
-                  Yerevan &amp; Beyond
-                </span>
+            <div class="hero-video-box">
+              <video
+                id="introVideo"
+                src="https://assets.mixkit.co/videos/preview/mixkit-wedding-reception-tables-with-candles-43615-large.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+              <canvas id="introFallbackCanvas" width="800" height="500" class="hidden"></canvas>
+            </div>
+
+            <div class="hero-video-bar">
+              <div style="min-width:0;">
+                <p id="heroVideoTitle" style="margin:0;font-size:0.78rem;font-weight:700;color:var(--charcoal);">Short Intro Reel · Candlelight &amp; Tablescape</p>
+                <p id="heroVideoSub" style="margin:0.1rem 0 0;font-size:0.6875rem;color:var(--taupe);">Weddings · Proposals · Christenings · Galas</p>
+              </div>
+              <button type="button" id="introToggleBtn" class="btn-secondary" style="min-height:36px;padding:0.35rem 0.85rem;font-size:0.75rem;flex-shrink:0;">
+                <span id="introToggleLabel">Pause</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PHOTO + TEXT SECTION -->
+    <section id="story-block" class="section-silk">
+      <div class="container spotlight-grid">
+        <div class="spotlight-photo-col">
+          <div class="spotlight-photo-card">
+            <img
+              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=950&q=80"
+              onerror="this.src='https://placehold.co/900x675/F9F7F4/6E2233?text=Atelier+Vespera+Styling'"
+              alt="Styled celebration reception table with candles and florals"
+            />
+          </div>
+        </div>
+
+        <div class="spotlight-text-col" style="display:flex;flex-direction:column;gap:0.85rem;">
+          <span id="storyTag" class="section-tag">Our Craft &amp; Approach</span>
+          <h2 id="storyTitle" class="font-display section-h2">Atmosphere Shaped Around Your Guests</h2>
+          <p id="storyBody1" style="margin:0;font-size:0.9375rem;line-height:1.68;color:var(--taupe);">
+            Every celebration begins with listening. Whether planning a quiet terrace proposal, a family christening lunch, a wedding reception, or an evening gala, we balance spatial proportion, warm lighting, and unhurried guest flow.
+          </p>
+          <p id="storyBody2" style="margin:0;font-size:0.9375rem;line-height:1.68;color:var(--taupe);">
+            Rather than overwhelming venues with excess, we focus on clear focal points, tactile textiles, and personal coordination so you can stay present throughout the day.
+          </p>
+          <div style="padding-top:0.35rem;">
+            <button type="button" data-open-booking class="btn-primary" style="min-height:44px;">
+              <span id="storyBookBtn">Book Personal Consultation</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SLIDESHOW (3 MATCHING EVENT PHOTOS) -->
+    <section id="slideshow" class="section-white">
+      <div class="container">
+        <span id="slideTag" class="section-tag">Event Slideshow</span>
+        <h2 id="slideTitle" class="font-display section-h2">Three Signatures of Celebration</h2>
+        <p id="slideDesc" class="section-lead">
+          Cycle through three event moments—from candlelit receptions to intimate proposals and evening galas.
+        </p>
+
+        <div class="slideshow-shell">
+          <div class="slideshow-stage">
+            <img id="slideImage" src="" alt="" />
+            <span id="slideCounter" class="slide-counter">1 / 3</span>
+          </div>
+
+          <div class="slideshow-footer">
+            <div>
+              <h3 id="slideItemTitle" class="font-display" style="margin:0;font-size:1.45rem;font-weight:600;color:var(--charcoal);"></h3>
+              <p id="slideItemCaption" style="margin:0.2rem 0 0;font-size:0.8125rem;color:var(--taupe);"></p>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;">
+              <div id="slideDots" class="slide-dots" role="group" aria-label="Choose slideshow photo"></div>
+              <div class="slide-arrows">
+                <button type="button" id="prevSlideBtn" class="btn-secondary" style="min-height:36px;padding:0.35rem 0.75rem;font-size:0.75rem;">←</button>
+                <button type="button" id="nextSlideBtn" class="btn-secondary" style="min-height:36px;padding:0.35rem 0.75rem;font-size:0.75rem;">→</button>
               </div>
             </div>
           </div>
@@ -1149,55 +1223,8 @@
       </div>
     </section>
 
-    <!-- Atmosphere Motion Reel -->
-    <section id="reel" class="section-white">
-      <div class="container">
-        <div class="reel-header">
-          <div>
-            <span class="eyebrow-pill">
-              <span class="eyebrow-dot"></span>
-              <span id="reelPillText">Atmosphere Motion Reel · Live Preview</span>
-            </span>
-            <h2 id="reelTitle" class="font-display section-h2">Motion &amp; Candlelight Vignettes</h2>
-            <p id="reelSubtitle" class="section-lead">
-              Switch scenes below to preview motion mood boards with play/pause and mute/unmute controls.
-            </p>
-          </div>
-
-          <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
-            <button type="button" id="reelPlayPauseBtn" class="btn-primary" style="min-height:42px;font-size:0.75rem;">
-              <span id="reelPlayPauseLabel">Pause</span>
-            </button>
-            <button type="button" id="reelMuteBtn" class="btn-secondary" style="min-height:42px;font-size:0.75rem;">
-              <span id="reelMuteLabel">Muted</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="reel-shell">
-          <div class="reel-stage" id="reelStageBox">
-            <video id="atmosphereVideo" autoplay loop muted playsinline preload="metadata"></video>
-            <canvas id="atmosphereFallbackCanvas" width="960" height="540" class="hidden"></canvas>
-
-            <div class="reel-badge">
-              <span id="reelActiveBadge">Scene 01 · Grand Reception</span>
-            </div>
-
-            <div class="reel-caption-bar">
-              <p id="reelSceneCaption" style="margin:0;font-size:0.8125rem;font-weight:600;color:var(--charcoal);">
-                Warm candlelight, layered floral installations, and curated guest tables.
-              </p>
-              <span id="reelSourceMode" style="font-size:0.6875rem;font-weight:600;color:var(--burgundy);flex-shrink:0;">Motion Preview</span>
-            </div>
-          </div>
-
-          <div id="reelSceneButtons" class="reel-scenes-grid"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Packages Section -->
-    <section id="packages" class="section-silk">
+    <section id="packages" class="section-white">
       <div class="container">
         <span id="pkgTag" class="section-tag">Curated Collections</span>
         <h2 id="pkgTitle" class="font-display section-h2">Planning &amp; Production Tiers</h2>
@@ -1210,7 +1237,7 @@
     </section>
 
     <!-- Showcase Gallery Section -->
-    <section id="gallery" class="section-white">
+    <section id="gallery" class="section-silk">
       <div class="container">
         <div class="gallery-header">
           <div>
@@ -1225,7 +1252,7 @@
     </section>
 
     <!-- Approximate Budget Estimator Section -->
-    <section id="estimator" class="section-silk" style="border-bottom:none;">
+    <section id="estimator" class="section-white">
       <div class="container">
         <div class="estimator-card">
           <div class="est-left" style="display:flex;flex-direction:column;gap:1.15rem;">
@@ -1415,24 +1442,52 @@
 
   <script>
     (function () {
-      const REEL_SCENES = [
+      // 3 Slideshow photos matching celebrations & events
+      const EVENT_SLIDES = [
         {
-          id: 'wedding',
-          num: 'Scene 01',
-          videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-wedding-reception-tables-with-candles-43615-large.mp4',
-          accent: '#B88A44'
+          id: 'slide-wedding',
+          image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=80',
+          fallback: 'https://placehold.co/1100x620/F9F7F4/6E2233?text=Wedding+Reception',
+          title: {
+            en: 'Wedding & Reception Tablescape',
+            hy: 'Հարսանեկան Ընդունելության Սեղան',
+            ru: 'Свадебная Сервировка и Декор'
+          },
+          caption: {
+            en: 'Candlelit dining tables, soft linen textures, and balanced floral arrangements.',
+            hy: 'Մոմերով լուսավորված սեղաններ, նուրբ տեքստիլ և ներդաշնակ ծաղկային ձևավորում։',
+            ru: 'Свет свечей, благородный текстиль и гармоничные цветочные композиции.'
+          }
         },
         {
-          id: 'proposal',
-          num: 'Scene 02',
-          videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-romantic-dinner-by-candlelight-43618-large.mp4',
-          accent: '#6E2233'
+          id: 'slide-proposal',
+          image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1100&q=80',
+          fallback: 'https://placehold.co/1100x620/F9F7F4/6E2233?text=Private+Proposal',
+          title: {
+            en: 'Intimate Proposal & Milestone Moment',
+            hy: 'Առանձնահատուկ Առաջարկության Պահ',
+            ru: 'Камерный Момент Помолвки'
+          },
+          caption: {
+            en: 'Private twilight settings tailored for calm, unhurried emotional moments.',
+            hy: 'Մտերիմ երեկոյան միջավայր՝ հանգիստ ու անմոռանալի պահի համար։',
+            ru: 'Приватная вечерняя атмосфера для спокойного и памятного признания.'
+          }
         },
         {
-          id: 'gala',
-          num: 'Scene 03',
-          videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-champagne-glasses-at-a-party-43620-large.mp4',
-          accent: '#8C6239'
+          id: 'slide-gala',
+          image: 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1100&q=80',
+          fallback: 'https://placehold.co/1100x620/F9F7F4/6E2233?text=Evening+Gala',
+          title: {
+            en: 'Evening Gala & Family Soiree',
+            hy: 'Երեկոյան Գալա և Ընտանեկան Երեկո',
+            ru: 'Вечерний Гала-Приём и Торжество'
+          },
+          caption: {
+            en: 'Warm architectural lighting and curated seating for celebratory gatherings.',
+            hy: 'Ջերմ լուսային լուծումներ և հարմարավետ միջավայր տոնական հանդիպումների համար։',
+            ru: 'Тёплый акцентный свет и продуманное пространство для гостей.'
+          }
         }
       ];
 
@@ -1440,18 +1495,18 @@
         {
           id: 'g1',
           category: 'wedding',
-          image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=75',
-          fallback: 'https://placehold.co/800x600/F9F7F4/6E2233?text=Bridal+Salon',
-          title: { en: 'Silk & Ivory Reception Table', hy: 'Մետաքսե Ընդունելության Սեղան', ru: 'Шёлковый Банкетный Стол' },
-          caption: { en: 'Tall tapered candles, linen runners, and custom calligraphed menus.', hy: 'Բարձր մոմեր, կտավե սփռոցներ և անհատական հրավիրատոմսեր։', ru: 'Высокие свечи, льняной текстиль и каллиграфическое меню.' }
+          image: EVENT_SLIDES[0].image,
+          fallback: EVENT_SLIDES[0].fallback,
+          title: EVENT_SLIDES[0].title,
+          caption: EVENT_SLIDES[0].caption
         },
         {
           id: 'g2',
           category: 'proposal',
-          image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=75',
-          fallback: 'https://placehold.co/800x600/F9F7F4/6E2233?text=Private+Proposal',
-          title: { en: 'Twilight Terrace Proposal', hy: 'Մթնշաղային Առաջարկություն Տեռասում', ru: 'Сумеречное Предложение на Террасе' },
-          caption: { en: 'Intimate architectural arch and warm string lighting overlooking the city.', hy: 'Հանգիստ ճարտարապետական կամար և ջերմ լուսավորություն։', ru: 'Камерная арка и тёплый вечерний свет.' }
+          image: EVENT_SLIDES[1].image,
+          fallback: EVENT_SLIDES[1].fallback,
+          title: EVENT_SLIDES[1].title,
+          caption: EVENT_SLIDES[1].caption
         },
         {
           id: 'g3',
@@ -1466,24 +1521,24 @@
           category: 'anniversary',
           image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=75',
           fallback: 'https://placehold.co/800x600/F9F7F4/6E2233?text=Milestone+Dinner',
-          title: { en: 'Silver Anniversary Soiree', hy: 'Հոբելյանական Ընթրիք', ru: 'Юбилейный Вечер' },
-          caption: { en: 'Layered amber glass, acoustic quartet stage, and curated florals.', hy: 'Ամբերային ապակի, կամերային երաժշտություն և ծաղկային ակցենտներ։', ru: 'Янтарное стекло, живая музыка и утончённая флористика.' }
+          title: { en: 'Milestone Anniversary Dinner', hy: 'Հոբելյանական Ընթրիք', ru: 'Юбилейный Вечер' },
+          caption: { en: 'Layered amber accents, acoustic ambience, and curated florals.', hy: 'Նուրբ երեկոյան լուսավորություն և ծաղկային ակցենտներ։', ru: 'Тёплый свет, живая музыка и утончённая флористика.' }
         },
         {
           id: 'g5',
           category: 'gala',
-          image: 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=75',
-          fallback: 'https://placehold.co/800x600/F9F7F4/6E2233?text=Executive+Gala',
-          title: { en: 'Evening Gala & Lounge', hy: 'Երեկոյան Գալա և Լաունջ', ru: 'Вечерний Гала-Приём и Лаунж' },
-          caption: { en: 'Architectural lighting design, velvet lounge zones, and guest flow.', hy: 'Ճարտարապետական լուսային դիզայն և հարմարավետ սրահներ։', ru: 'Архитектурный свет, лаунж-зоны и продуманная логистика.' }
+          image: EVENT_SLIDES[2].image,
+          fallback: EVENT_SLIDES[2].fallback,
+          title: EVENT_SLIDES[2].title,
+          caption: EVENT_SLIDES[2].caption
         },
         {
           id: 'g6',
           category: 'wedding',
           image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=75',
-          fallback: 'https://placehold.co/800x600/F9F7F4/6E2233?text=Floral+Arch',
+          fallback: 'https://placehold.co/800x600/F9F7F4/6E2233?text=Ceremony+Florals',
           title: { en: 'Ceremony Floral Composition', hy: 'Արարողության Ծաղկային Կոմպոզիցիա', ru: 'Цветочная Композиция Церемонии' },
-          caption: { en: 'Seasonal roses, ruscus foliage, and balanced symmetry.', hy: 'Սեզոնային վարդեր, կանաչի և ներդաշնակ համաչափություն։', ru: 'Сезонные цветы, зелень и выверенная симметрия.' }
+          caption: { en: 'Seasonal blooms, botanical greenery, and balanced symmetry.', hy: 'Սեզոնային ծաղիկներ, կանաչի և ներդաշնակ համաչափություն։', ru: 'Сезонные цветы, зелень и выверенная симметрия.' }
         }
       ];
 
@@ -1491,19 +1546,30 @@
         en: {
           pageTitle: 'Atelier Vespera — Luxury Event Design & Production',
           brandSub: 'Event Design & Production · Yerevan',
-          nav: { celebrations: 'Celebrations', reel: 'Motion Reel', packages: 'Packages', gallery: 'Gallery', estimator: 'Estimator', book: 'Book Consultation' },
+          nav: { story: 'Editorial', slideshow: 'Slideshow', celebrations: 'Celebrations', packages: 'Packages', estimator: 'Estimator', book: 'Book Consultation' },
           heroBadge: 'Bespoke Event Architecture & Production',
           heroTitle: 'Timeless Celebrations Crafted with Quiet Grandeur',
           heroSubtitle: 'From intimate engagement proposals and christenings to grand weddings, milestone anniversaries, and executive galas, Atelier Vespera orchestrates every spatial, floral, lighting, and hospitality detail.',
           heroCtaPrimary: 'Plan Your Event',
-          heroCtaSecondary: 'Approximate Estimator',
-          heroCardTitle: 'Full-Service Event Production',
-          heroCardSub: 'Weddings · Proposals · Christenings · Galas',
+          heroCtaSecondary: 'Explore Slideshow',
+          heroVideoTitle: 'Short Intro Reel · Candlelight & Tablescape',
+          heroVideoSub: 'Weddings · Proposals · Christenings · Galas',
+          pause: 'Pause',
+          play: 'Play',
           stats: [
             { val: '180+', lbl: 'Curated Events' },
             { val: '100%', lbl: 'Bespoke Concepts' },
             { val: '3 Langs', lbl: 'HY · EN · RU' }
           ],
+          storyTag: 'Our Craft & Approach',
+          storyTitle: 'Atmosphere Shaped Around Your Guests',
+          storyBody1: 'Every celebration begins with listening. Whether planning a quiet terrace proposal, a family christening lunch, a wedding reception, or an evening gala, we balance spatial proportion, warm lighting, and unhurried guest flow.',
+          storyBody2: 'Rather than overwhelming venues with excess, we focus on clear focal points, tactile textiles, and personal coordination so you can stay present throughout the day.',
+          storyBookBtn: 'Book Personal Consultation',
+          slideTag: 'Event Slideshow',
+          slideTitle: 'Three Signatures of Celebration',
+          slideDesc: 'Cycle through three event moments—from candlelit receptions to intimate proposals and evening galas.',
+          slideLabels: ['01 · Wedding', '02 · Proposal', '03 · Gala'],
           celebTag: 'Celebration Portfolio',
           celebTitle: 'Signature Celebrations We Design',
           celebDesc: 'Tailored scenography, guest pacing, and hospitality for meaningful family milestones and refined gatherings.',
@@ -1513,20 +1579,6 @@
             { key: 'christening', title: 'Christenings', desc: 'Graceful family celebrations blending tradition with serene modern styling.' },
             { key: 'anniversary', title: 'Anniversaries', desc: 'Milestone dinners honoring shared stories with warm, intimate detail.' },
             { key: 'gala', title: 'Galas & VIP', desc: 'Executive receptions, brand launches, and curated evening gatherings.' }
-          ],
-          reelPill: 'Atmosphere Motion Reel · Live Preview',
-          reelTitle: 'Motion & Candlelight Vignettes',
-          reelSubtitle: 'Switch scenes below to preview motion mood boards with play/pause and mute/unmute controls.',
-          pause: 'Pause',
-          play: 'Play',
-          muted: 'Muted',
-          unmuted: 'Sound On',
-          videoMode: 'Video Stream',
-          canvasMode: 'Live Motion Canvas',
-          scenes: [
-            { name: 'Grand Reception', caption: 'Warm candlelight, layered floral installations, and curated guest tables.' },
-            { name: 'Private Proposal', caption: 'Intimate evening staging designed for calm, unhurried romance.' },
-            { name: 'Evening Gala', caption: 'Refined ambiance, lighting accents, and polished guest hospitality.' }
           ],
           pkgTag: 'Curated Collections',
           pkgTitle: 'Planning & Production Tiers',
@@ -1630,19 +1682,30 @@
         hy: {
           pageTitle: 'Atelier Vespera — Միջոցառումների Դիզայն և Պրոդյուսինգ',
           brandSub: 'Միջոցառումների Դիզայն · Երևան',
-          nav: { celebrations: 'Տոնակատարություններ', reel: 'Տեսահոլովակ', packages: 'Փաթեթներ', gallery: 'Պատկերասրահ', estimator: 'Հաշվիչ', book: 'Գրանցվել' },
+          nav: { story: 'Պատմություն', slideshow: 'Սլայդշոու', celebrations: 'Տոնակատարություններ', packages: 'Փաթեթներ', estimator: 'Հաշվիչ', book: 'Գրանցվել' },
           heroBadge: 'Անհատական Միջոցառումների Դիզայն և Կազմակերպում',
           heroTitle: 'Նրբաճաշակ Տոնակատարություններ՝ Ձեր Պատմությամբ',
           heroSubtitle: 'Նշանադրության առաջարկություններից և կնունքներից մինչև հարսանիքներ, հոբելյաններ և գալա երեկոներ՝ Atelier Vespera-ն հոգում է դիզայնի, լուսավորության և հյուրընկալության յուրաքանչյուր մանրուքի մասին։',
           heroCtaPrimary: 'Պլանավորել Միջոցառումը',
-          heroCtaSecondary: 'Մոտավոր Հաշվիչ',
-          heroCardTitle: 'Ամբողջական Միջոցառումների Կազմակերպում',
-          heroCardSub: 'Հարսանիքներ · Առաջարկություններ · Կնունքներ · Գալա',
+          heroCtaSecondary: 'Դիտել Սլայդշոուն',
+          heroVideoTitle: 'Կարճ Նախաբանային Տեսանյութ · Մոմեր և Սեղաններ',
+          heroVideoSub: 'Հարսանիքներ · Առաջարկություններ · Կնունքներ · Գալա',
+          pause: 'Դադար',
+          play: 'Միացնել',
           stats: [
             { val: '180+', lbl: 'Միջոցառում' },
             { val: '100%', lbl: 'Անհատական Լուծում' },
             { val: '3 Լեզու', lbl: 'ՀԱՅ · EN · РУС' }
           ],
+          storyTag: 'Մեր Մոտեցումը',
+          storyTitle: 'Մթնոլորտ՝ Ստեղծված Ձեր Հյուրերի Համար',
+          storyBody1: 'Յուրաքանչյուր միջոցառում սկսվում է լսելուց։ Անկախ նրանից՝ դա հանգիստ առաջարկություն է, ընտանեկան կնունք, հարսանիք կամ գալա երեկո, մենք կարևորում ենք տարածության ներդաշնակությունը, ջերմ լույսը և հանգիստ ընթացքը։',
+          storyBody2: 'Ավելորդ ծանրաբեռնվածության փոխարեն ընտրում ենք հստակ շեշտադրումներ, որակյալ գործվածքներ և անհատական համակարգում։',
+          storyBookBtn: 'Գրանցվել Խորհրդատվության',
+          slideTag: 'Միջոցառումների Սլայդշոու',
+          slideTitle: 'Տոնակատարության Երեք Կերպար',
+          slideDesc: 'Անցեք երեք հիմնական տեսարաններով՝ հարսանեկան սրահից մինչև առաջարկություն և գալա երեկո։',
+          slideLabels: ['01 · Հարսանիք', '02 · Առաջարկություն', '03 · Գալա'],
           celebTag: 'Միջոցառումների Ուղղություններ',
           celebTitle: 'Մեր Հիմնական Տոնակատարությունները',
           celebDesc: 'Անհատական դիզայն, հյուրերի հարմարավետ հոսք և հոգատար կազմակերպում կարևոր ընտանեկան և պաշտոնական օրերի համար։',
@@ -1652,20 +1715,6 @@
             { key: 'christening', title: 'Կնունքներ', desc: 'Ջերմ ընտանեկան տոն՝ համադրելով ավանդույթը և նրբաճաշակ ոճը։' },
             { key: 'anniversary', title: 'Հոբելյաններ', desc: 'Կարևոր տարեդարձների երեկոներ՝ անհատական մոտեցմամբ։' },
             { key: 'gala', title: 'Գալա և VIP', desc: 'Պաշտոնական ընդունելություններ, շնորհանդեսներ և երեկոյան միջոցառումներ։' }
-          ],
-          reelPill: 'Մթնոլորտային Տեսահոլովակ · Ուղիղ Դիտում',
-          reelTitle: 'Շարժման և Մոմերի Լույսի Կադրեր',
-          reelSubtitle: 'Փոխարկեք տեսարանները ստորև՝ դադարի և ձայնի կառավարմամբ։',
-          pause: 'Դադար',
-          play: 'Միացնել',
-          muted: 'Առանց ձայնի',
-          unmuted: 'Ձայնով',
-          videoMode: 'Տեսահոսք',
-          canvasMode: 'Կենդանի Անիմացիա',
-          scenes: [
-            { name: 'Հանդիսավոր Ընդունելություն', caption: 'Ջերմ մոմերի լույս, ծաղկային կոմպոզիցիաներ և խնամքով ձևավորված սեղաններ։' },
-            { name: 'Առանձնահատուկ Առաջարկություն', caption: 'Հանգիստ երեկոյան միջավայր՝ նուրբ ու անշտապ պահի համար։' },
-            { name: 'Երեկոյան Գալա', caption: 'Նրբաճաշակ մթնոլորտ, լուսային շեշտադրումներ և բարձր հյուրընկալություն։' }
           ],
           pkgTag: 'Առաջարկվող Փաթեթներ',
           pkgTitle: 'Պլանավորման և Կազմակերպման Փաթեթներ',
@@ -1769,19 +1818,30 @@
         ru: {
           pageTitle: 'Atelier Vespera — Дизайн и Продюсирование Событий',
           brandSub: 'Дизайн и Продюсирование · Ереван',
-          nav: { celebrations: 'События', reel: 'Видео-режим', packages: 'Пакеты', gallery: 'Галерея', estimator: 'Калькулятор', book: 'Записаться' },
+          nav: { story: 'О Студии', slideshow: 'Слайд-шоу', celebrations: 'События', packages: 'Пакеты', estimator: 'Калькулятор', book: 'Записаться' },
           heroBadge: 'Индивидуальный Дизайн и Постановка Событий',
           heroTitle: 'Изысканные Торжества с Вашей Историей',
           heroSubtitle: 'От камерных помолвок и крестин до свадеб, юбилеев и гала-вечеров — Atelier Vespera продумывает пространство, флористику, свет и сервис до мелочей.',
           heroCtaPrimary: 'Спланировать Событие',
-          heroCtaSecondary: 'Примерный Калькулятор',
-          heroCardTitle: 'Полный Цикл Постановки Событий',
-          heroCardSub: 'Свадьбы · Помолвки · Крестины · Гала',
+          heroCtaSecondary: 'Смотреть Слайд-шоу',
+          heroVideoTitle: 'Короткое Интро-Видео · Свечи и Сервировка',
+          heroVideoSub: 'Свадьбы · Помолвки · Крестины · Гала',
+          pause: 'Пауза',
+          play: 'Пуск',
           stats: [
             { val: '180+', lbl: 'Событий' },
             { val: '100%', lbl: 'Индивидуально' },
             { val: '3 Языка', lbl: 'HY · EN · РУС' }
           ],
+          storyTag: 'Наш Подход',
+          storyTitle: 'Атмосфера, Продуманная Для Гостей',
+          storyBody1: 'Каждое событие начинается с разговора. Будь то камерная помолвка, семейные крестины, свадьба или вечерний приём, мы выстраиваем гармонию пространства, тёплый свет и спокойный ритм вечера.',
+          storyBody2: 'Мы делаем акцент на чистых композициях, тактильном текстиле и личной координации, чтобы вы могли наслаждаться моментом без суеты.',
+          storyBookBtn: 'Записаться на Встречу',
+          slideTag: 'Слайд-шоу Событий',
+          slideTitle: 'Три Характерных Кадра',
+          slideDesc: 'Переключайте три сцены — от банкетной сервировки до камерной помолвки и гала-вечера.',
+          slideLabels: ['01 · Свадьба', '02 · Помолвка', '03 · Гала'],
           celebTag: 'Форматы Событий',
           celebTitle: 'Ключевые Торжества Под Ключ',
           celebDesc: 'Продуманная сценография, комфортный тайминг гостей и внимательный сервис для важных дат.',
@@ -1791,20 +1851,6 @@
             { key: 'christening', title: 'Крестины', desc: 'Тёплый семейный день, объединяющий традиции и элегантный стиль.' },
             { key: 'anniversary', title: 'Юбилеи', desc: 'Вечера важных дат с бережным вниманием к деталям.' },
             { key: 'gala', title: 'Гала и VIP', desc: 'Деловые приёмы, презентации и камерные вечерние встречи.' }
-          ],
-          reelPill: 'Видео-Настроение · Предпросмотр',
-          reelTitle: 'Кадры Движения и Света Свечей',
-          reelSubtitle: 'Переключайте сцены ниже и управляйте воспроизведением и звуком.',
-          pause: 'Пауза',
-          play: 'Пуск',
-          muted: 'Без звука',
-          unmuted: 'Со звуком',
-          videoMode: 'Видеопоток',
-          canvasMode: 'Живой Холст',
-          scenes: [
-            { name: 'Торжественный Приём', caption: 'Тёплый свет свечей, цветочные композиции и сервировка столов.' },
-            { name: 'Камерная Помолвка', caption: 'Спокойная вечерняя обстановка для особенного момента.' },
-            { name: 'Вечерний Гала-Ужин', caption: 'Элегантная атмосфера, световые акценты и продуманный приём гостей.' }
           ],
           pkgTag: 'Форматы Работы',
           pkgTitle: 'Пакеты Планирования и Постановки',
@@ -1908,16 +1954,145 @@
       };
 
       let lang = 'en';
-      let activeSceneIdx = 0;
+      let slideIdx = 0;
       let activeGalleryFilter = 'all';
-      let reelPaused = false;
-      let useCanvasFallback = false;
-      let canvasRafId = null;
-      let canvasPhase = 0;
-      let lastDrawnTime = 0;
+      let introPaused = false;
+      let introFallback = false;
+      let introRaf = null;
+      let introPhase = 0;
+      let introLastDraw = 0;
 
       const el = (id) => document.getElementById(id);
       const t = () => I18N[lang] || I18N.en;
+
+      // Intro short video + safe throttled fallback
+      const introVideo = el('introVideo');
+      const introCanvas = el('introFallbackCanvas');
+      const introCtx = introCanvas.getContext('2d');
+
+      function stopIntroCanvas() {
+        if (introRaf !== null) {
+          cancelAnimationFrame(introRaf);
+          introRaf = null;
+        }
+      }
+
+      function drawIntroFrame(now) {
+        if (!introFallback || introPaused || document.hidden) {
+          introRaf = null;
+          return;
+        }
+        if (now - introLastDraw >= 45) {
+          introLastDraw = now;
+          introPhase += 0.03;
+          const w = introCanvas.width;
+          const h = introCanvas.height;
+          introCtx.fillStyle = '#1A1514';
+          introCtx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 4; i++) {
+            const x = w * (0.22 + i * 0.18) + Math.sin(introPhase + i) * 16;
+            const y = h * 0.5 + Math.cos(introPhase * 0.8 + i) * 12;
+            const g = introCtx.createRadialGradient(x, y, 4, x, y, 80);
+            g.addColorStop(0, i % 2 === 0 ? 'rgba(184, 138, 68, 0.45)' : 'rgba(110, 34, 51, 0.35)');
+            g.addColorStop(1, 'rgba(26, 21, 20, 0)');
+            introCtx.fillStyle = g;
+            introCtx.beginPath();
+            introCtx.arc(x, y, 80, 0, Math.PI * 2);
+            introCtx.fill();
+          }
+        }
+        introRaf = requestAnimationFrame(drawIntroFrame);
+      }
+
+      function triggerIntroFallback() {
+        if (introFallback) return;
+        introFallback = true;
+        introVideo.classList.add('hidden');
+        introCanvas.classList.remove('hidden');
+        if (!introPaused && !document.hidden && introRaf === null) {
+          introRaf = requestAnimationFrame(drawIntroFrame);
+        }
+      }
+
+      introVideo.addEventListener('error', triggerIntroFallback);
+      introVideo.addEventListener('stalled', triggerIntroFallback);
+      introVideo.play().catch(triggerIntroFallback);
+
+      el('introToggleBtn').addEventListener('click', () => {
+        introPaused = !introPaused;
+        if (introPaused) {
+          introVideo.pause();
+          stopIntroCanvas();
+        } else if (introFallback) {
+          if (introRaf === null) introRaf = requestAnimationFrame(drawIntroFrame);
+        } else {
+          introVideo.play().catch(triggerIntroFallback);
+        }
+        el('introToggleLabel').textContent = introPaused ? t().play : t().pause;
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopIntroCanvas();
+        } else if (introFallback && !introPaused && introRaf === null) {
+          introRaf = requestAnimationFrame(drawIntroFrame);
+        }
+      });
+
+      // Slideshow (3 photos)
+      function renderSlideshow() {
+        const dict = t();
+        const total = EVENT_SLIDES.length;
+        slideIdx = ((slideIdx % total) + total) % total;
+        const current = EVENT_SLIDES[slideIdx];
+
+        el('slideTag').textContent = dict.slideTag;
+        el('slideTitle').textContent = dict.slideTitle;
+        el('slideDesc').textContent = dict.slideDesc;
+        el('slideCounter').textContent = `${slideIdx + 1} / ${total}`;
+
+        const titleStr = current.title[lang] || current.title.en;
+        const capStr = current.caption[lang] || current.caption.en;
+        el('slideImage').src = current.image;
+        el('slideImage').onerror = () => {
+          el('slideImage').src = current.fallback;
+        };
+        el('slideImage').alt = titleStr;
+        el('slideItemTitle').textContent = titleStr;
+        el('slideItemCaption').textContent = capStr;
+
+        el('slideDots').innerHTML = EVENT_SLIDES.map((_, idx) => `
+          <button type="button" data-slide-idx="${idx}" class="slide-dot-btn ${idx === slideIdx ? 'active' : ''}">
+            ${dict.slideLabels[idx] || `0${idx + 1}`}
+          </button>
+        `).join('');
+
+        el('slideDots').querySelectorAll('[data-slide-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            slideIdx = Number(btn.dataset.slideIdx);
+            renderSlideshow();
+          });
+        });
+      }
+
+      el('prevSlideBtn').addEventListener('click', () => {
+        slideIdx -= 1;
+        renderSlideshow();
+      });
+
+      el('nextSlideBtn').addEventListener('click', () => {
+        slideIdx += 1;
+        renderSlideshow();
+      });
+
+      // Gentle auto-advance every 6s (pauses on hover/focus)
+      const slideTimer = setInterval(() => {
+        if (!document.hidden && !el('slideshow').matches(':hover')) {
+          slideIdx += 1;
+          renderSlideshow();
+        }
+      }, 6000);
+      window.addEventListener('beforeunload', () => clearInterval(slideTimer));
 
       // Language selector
       const langSelect = el('langSelect');
@@ -1971,7 +2146,7 @@
         }
       });
 
-      // Booking modal wiring
+      // Booking modal
       function openBooking(presetType, presetNote) {
         const dict = t();
         el('bookingForm').classList.remove('hidden');
@@ -2024,7 +2199,7 @@
         el('bookingReceipt').classList.remove('hidden');
       });
 
-      // Package modal wiring
+      // Package modal
       el('closePkgModal').addEventListener('click', () => closeModal('packageModal'));
       el('pkgModalCloseBtn').addEventListener('click', () => closeModal('packageModal'));
 
@@ -2033,9 +2208,7 @@
         el('pkgModalPrice').textContent = pkg.price;
         el('pkgModalTitle').textContent = pkg.name;
         el('pkgModalSummary').textContent = pkg.summary;
-        el('pkgModalFeatures').innerHTML = pkg.features
-          .map((f) => `<li>• ${f}</li>`)
-          .join('');
+        el('pkgModalFeatures').innerHTML = pkg.features.map((f) => `<li>• ${f}</li>`).join('');
         el('pkgModalDisclaimer').textContent = dict.pkgDisclaimer;
         el('pkgModalCloseBtn').textContent = dict.pkgModalClose;
         el('pkgModalBookBtn').textContent = dict.pkgModalBook;
@@ -2046,7 +2219,7 @@
         openModal('packageModal');
       }
 
-      // Lightbox wiring
+      // Lightbox modal
       el('closeLightboxModal').addEventListener('click', () => closeModal('lightboxModal'));
 
       function openLightbox(item) {
@@ -2067,155 +2240,7 @@
         openModal('lightboxModal');
       }
 
-      // Motion Reel (throttled ~24fps fallback canvas so CPU stays light)
-      const videoEl = el('atmosphereVideo');
-      const canvasEl = el('atmosphereFallbackCanvas');
-      const canvasCtx = canvasEl.getContext('2d');
-
-      function stopCanvasLoop() {
-        if (canvasRafId !== null) {
-          cancelAnimationFrame(canvasRafId);
-          canvasRafId = null;
-        }
-      }
-
-      function drawCanvasScene(now) {
-        if (!useCanvasFallback || reelPaused || document.hidden) {
-          canvasRafId = null;
-          return;
-        }
-        if (now - lastDrawnTime >= 42) {
-          lastDrawnTime = now;
-          canvasPhase += 0.03;
-          const scene = REEL_SCENES[activeSceneIdx] || REEL_SCENES[0];
-          const w = canvasEl.width;
-          const h = canvasEl.height;
-
-          canvasCtx.fillStyle = '#1A1514';
-          canvasCtx.fillRect(0, 0, w, h);
-
-          for (let i = 0; i < 6; i++) {
-            const cx = w * (0.16 + i * 0.14) + Math.sin(canvasPhase + i) * 18;
-            const cy = h * 0.48 + Math.cos(canvasPhase * 0.8 + i) * 14;
-            const radius = 65 + Math.sin(canvasPhase * 1.3 + i) * 14;
-            const grad = canvasCtx.createRadialGradient(cx, cy, 4, cx, cy, radius);
-            grad.addColorStop(0, i % 2 === 0 ? 'rgba(184, 138, 68, 0.42)' : 'rgba(110, 34, 51, 0.35)');
-            grad.addColorStop(1, 'rgba(26, 21, 20, 0)');
-            canvasCtx.fillStyle = grad;
-            canvasCtx.beginPath();
-            canvasCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-            canvasCtx.fill();
-          }
-
-          canvasCtx.strokeStyle = scene.accent;
-          canvasCtx.lineWidth = 1.5;
-          canvasCtx.strokeRect(48, 42, w - 96, h - 84);
-        }
-        canvasRafId = requestAnimationFrame(drawCanvasLoop);
-      }
-
-      function drawCanvasLoop(now) {
-        drawCanvasScene(now);
-        if (useCanvasFallback && !reelPaused && !document.hidden) {
-          canvasRafId = requestAnimationFrame(drawCanvasLoop);
-        }
-      }
-
-      function enableCanvasFallback() {
-        if (useCanvasFallback) return;
-        useCanvasFallback = true;
-        videoEl.classList.add('hidden');
-        canvasEl.classList.remove('hidden');
-        el('reelSourceMode').textContent = t().canvasMode;
-        if (!reelPaused && !document.hidden && canvasRafId === null) {
-          canvasRafId = requestAnimationFrame(drawCanvasLoop);
-        }
-      }
-
-      videoEl.addEventListener('error', enableCanvasFallback);
-      videoEl.addEventListener('stalled', enableCanvasFallback);
-
-      function loadScene(index, shouldRenderButtons) {
-        activeSceneIdx = index;
-        const dict = t();
-        const sceneMeta = REEL_SCENES[index] || REEL_SCENES[0];
-        const sceneCopy = dict.scenes[index] || dict.scenes[0];
-
-        el('reelActiveBadge').textContent = `${sceneMeta.num} · ${sceneCopy.name}`;
-        el('reelSceneCaption').textContent = sceneCopy.caption;
-        el('reelSourceMode').textContent = useCanvasFallback ? dict.canvasMode : dict.videoMode;
-
-        if (!useCanvasFallback) {
-          videoEl.src = sceneMeta.videoUrl;
-          videoEl.muted = el('reelMuteBtn').dataset.muted !== 'false';
-          if (!reelPaused) {
-            videoEl.play().catch(enableCanvasFallback);
-          }
-        }
-
-        if (shouldRenderButtons) {
-          renderSceneButtons();
-        }
-      }
-
-      function renderSceneButtons() {
-        const dict = t();
-        el('reelSceneButtons').innerHTML = REEL_SCENES.map((s, idx) => {
-          const copy = dict.scenes[idx] || dict.scenes[0];
-          const isActive = idx === activeSceneIdx;
-          return `
-            <button type="button" data-scene-idx="${idx}" class="scene-btn ${isActive ? 'active' : ''}">
-              <div style="font-size:0.6875rem;font-weight:700;opacity:0.85;">${s.num}</div>
-              <div style="font-size:0.84rem;font-weight:700;margin-top:0.15rem;">${copy.name}</div>
-            </button>
-          `;
-        }).join('');
-
-        el('reelSceneButtons').querySelectorAll('[data-scene-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            loadScene(Number(btn.dataset.sceneIdx), true);
-          });
-        });
-      }
-
-      el('reelPlayPauseBtn').addEventListener('click', () => {
-        reelPaused = !reelPaused;
-        if (reelPaused) {
-          videoEl.pause();
-          stopCanvasLoop();
-        } else if (useCanvasFallback) {
-          if (canvasRafId === null) canvasRafId = requestAnimationFrame(drawCanvasLoop);
-        } else {
-          videoEl.play().catch(enableCanvasFallback);
-        }
-        renderReelControls();
-      });
-
-      el('reelMuteBtn').addEventListener('click', () => {
-        const currentlyMuted = el('reelMuteBtn').dataset.muted !== 'false';
-        const nextMuted = !currentlyMuted;
-        el('reelMuteBtn').dataset.muted = String(nextMuted);
-        videoEl.muted = nextMuted;
-        renderReelControls();
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          stopCanvasLoop();
-        } else if (useCanvasFallback && !reelPaused && canvasRafId === null) {
-          canvasRafId = requestAnimationFrame(drawCanvasLoop);
-        }
-      });
-
-      function renderReelControls() {
-        const dict = t();
-        const isMuted = el('reelMuteBtn').dataset.muted !== 'false';
-        el('reelPlayPauseLabel').textContent = reelPaused ? dict.play : dict.pause;
-        el('reelMuteLabel').textContent = isMuted ? dict.muted : dict.unmuted;
-        el('reelSourceMode').textContent = useCanvasFallback ? dict.canvasMode : dict.videoMode;
-      }
-
-      // Estimator calculation
+      // Estimator
       function updateEstimator() {
         const dict = t();
         const typeVal = el('estEventType').value;
@@ -2226,13 +2251,7 @@
 
         const tier = dict.tiers.find((item) => item.id === tierId) || dict.tiers[1];
         const typeMult = typeVal === 'gala' ? 1.2 : typeVal === 'wedding' ? 1.12 : 1.0;
-
-        const addonCosts = {
-          florals: 1400,
-          lighting: 1100,
-          photo: 1600,
-          host: 850
-        };
+        const addonCosts = { florals: 1400, lighting: 1100, photo: 1600, host: 850 };
 
         let addonsSum = 0;
         el('estAddonsList').querySelectorAll('input[type="checkbox"]:checked').forEach((cb) => {
@@ -2254,34 +2273,35 @@
         openBooking(el('estEventType').value, `Approx. estimate: ${el('estTotalDisplay').textContent} (${el('estGuestsValue').textContent})`);
       });
 
-      // Render all localized sections
       function renderAll() {
         const dict = t();
         document.documentElement.lang = lang;
         el('pageTitle').textContent = dict.pageTitle;
         el('brandSub').textContent = dict.brandSub;
 
+        el('navStory').textContent = dict.nav.story;
+        el('navSlideshow').textContent = dict.nav.slideshow;
         el('navCelebrations').textContent = dict.nav.celebrations;
-        el('navReel').textContent = dict.nav.reel;
         el('navPackages').textContent = dict.nav.packages;
-        el('navGallery').textContent = dict.nav.gallery;
         el('navEstimator').textContent = dict.nav.estimator;
         el('headerBookBtn').textContent = dict.nav.book;
 
+        el('mNavStory').textContent = dict.nav.story;
+        el('mNavSlideshow').textContent = dict.nav.slideshow;
         el('mNavCelebrations').textContent = dict.nav.celebrations;
-        el('mNavReel').textContent = dict.nav.reel;
         el('mNavPackages').textContent = dict.nav.packages;
-        el('mNavGallery').textContent = dict.nav.gallery;
         el('mNavEstimator').textContent = dict.nav.estimator;
         el('mobileBookBtn').textContent = dict.nav.book;
 
+        // 1. Intro
         el('heroBadge').textContent = dict.heroBadge;
         el('heroTitle').textContent = dict.heroTitle;
         el('heroSubtitle').textContent = dict.heroSubtitle;
         el('heroCtaPrimary').textContent = dict.heroCtaPrimary;
         el('heroCtaSecondary').textContent = dict.heroCtaSecondary;
-        el('heroCardTitle').textContent = dict.heroCardTitle;
-        el('heroCardSub').textContent = dict.heroCardSub;
+        el('heroVideoTitle').textContent = dict.heroVideoTitle;
+        el('heroVideoSub').textContent = dict.heroVideoSub;
+        el('introToggleLabel').textContent = introPaused ? dict.play : dict.pause;
 
         el('heroStats').innerHTML = dict.stats.map((s) => `
           <div>
@@ -2290,6 +2310,17 @@
           </div>
         `).join('');
 
+        // 2. Photo + Text
+        el('storyTag').textContent = dict.storyTag;
+        el('storyTitle').textContent = dict.storyTitle;
+        el('storyBody1').textContent = dict.storyBody1;
+        el('storyBody2').textContent = dict.storyBody2;
+        el('storyBookBtn').textContent = dict.storyBookBtn;
+
+        // 3. Slideshow
+        renderSlideshow();
+
+        // Celebrations
         el('celebTag').textContent = dict.celebTag;
         el('celebTitle').textContent = dict.celebTitle;
         el('celebDesc').textContent = dict.celebDesc;
@@ -2307,13 +2338,6 @@
         el('celebrationsGrid').querySelectorAll('[data-celeb-key]').forEach((btn) => {
           btn.addEventListener('click', () => openBooking(btn.dataset.celebKey));
         });
-
-        // Reel labels & scene buttons
-        el('reelPillText').textContent = dict.reelPill;
-        el('reelTitle').textContent = dict.reelTitle;
-        el('reelSubtitle').textContent = dict.reelSubtitle;
-        renderReelControls();
-        loadScene(activeSceneIdx, true);
 
         // Packages
         el('pkgTag').textContent = dict.pkgTag;
@@ -2353,7 +2377,7 @@
           });
         });
 
-        // Gallery filters & items
+        // Gallery
         el('galTag').textContent = dict.galTag;
         el('galTitle').textContent = dict.galTitle;
 
@@ -2450,7 +2474,7 @@
         el('footerBookBtn').textContent = dict.footerBookBtn;
         el('footerCopy').innerHTML = `&copy; <span id="yearNow">${new Date().getFullYear()}</span> ${dict.footerCopy}`;
 
-        // Booking modal labels
+        // Booking modal
         el('bookBadge').textContent = dict.booking.badge;
         el('bookTitle').textContent = dict.booking.title;
         el('bookPricingNotice').textContent = dict.booking.notice;
