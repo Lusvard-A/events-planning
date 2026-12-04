@@ -2015,9 +2015,26 @@
         const notesVal = el('bNotes').value.trim();
 
         el('receiptSummary').innerHTML = [
-          `<div><strong>${name}</strong> ·${contact}</div>`,
-          `<div>${evTypeLabel} ·${dateVal}</div>`,
-          notesVal ? `<div style="color:var(--taupe);margin-top:0.2rem;">${notesVal}</div>` : '' ].join('');  el('bookingForm').classList.add('hidden'); el('bookingReceipt').classList.remove('hidden'); });  // Package modal wiring el('closePkgModal').addEventListener('click', () => closeModal('packageModal')); el('pkgModalCloseBtn').addEventListener('click', () => closeModal('packageModal'));  function openPackageModal(pkg) { const dict = t(); el('pkgModalPrice').textContent = pkg.price; el('pkgModalTitle').textContent = pkg.name; el('pkgModalSummary').textContent = pkg.summary; el('pkgModalFeatures').innerHTML = pkg.features .map((f) => `<li>• ${f}</li>`)
+          `<div><strong>${name}</strong> · ${contact}</div>`,
+          `<div>${evTypeLabel} · ${dateVal}</div>`,
+          notesVal ? `<div style="color:var(--taupe);margin-top:0.2rem;">${notesVal}</div>` : ''
+        ].join('');
+
+        el('bookingForm').classList.add('hidden');
+        el('bookingReceipt').classList.remove('hidden');
+      });
+
+      // Package modal wiring
+      el('closePkgModal').addEventListener('click', () => closeModal('packageModal'));
+      el('pkgModalCloseBtn').addEventListener('click', () => closeModal('packageModal'));
+
+      function openPackageModal(pkg) {
+        const dict = t();
+        el('pkgModalPrice').textContent = pkg.price;
+        el('pkgModalTitle').textContent = pkg.name;
+        el('pkgModalSummary').textContent = pkg.summary;
+        el('pkgModalFeatures').innerHTML = pkg.features
+          .map((f) => `<li>• ${f}</li>`)
           .join('');
         el('pkgModalDisclaimer').textContent = dict.pkgDisclaimer;
         el('pkgModalCloseBtn').textContent = dict.pkgModalClose;
@@ -2124,7 +2141,7 @@
         const sceneMeta = REEL_SCENES[index] || REEL_SCENES[0];
         const sceneCopy = dict.scenes[index] || dict.scenes[0];
 
-        el('reelActiveBadge').textContent = `${sceneMeta.num} ·${sceneCopy.name}`;
+        el('reelActiveBadge').textContent = `${sceneMeta.num} · ${sceneCopy.name}`;
         el('reelSceneCaption').textContent = sceneCopy.caption;
         el('reelSourceMode').textContent = useCanvasFallback ? dict.canvasMode : dict.videoMode;
 
@@ -2205,7 +2222,7 @@
         const tierId = el('estTierSelect').value;
         const guests = Number(el('estGuestsRange').value) || 100;
 
-        el('estGuestsValue').textContent = `${guests}${dict.guestsSuffix}`;
+        el('estGuestsValue').textContent = `${guests} ${dict.guestsSuffix}`;
 
         const tier = dict.tiers.find((item) => item.id === tierId) || dict.tiers[1];
         const typeMult = typeVal === 'gala' ? 1.2 : typeVal === 'wedding' ? 1.12 : 1.0;
@@ -2226,7 +2243,7 @@
         const low = Math.round((rawEst * 0.9) / 100) * 100;
         const high = Math.round((rawEst * 1.15) / 100) * 100;
 
-        el('estTotalDisplay').textContent = `~$${low.toLocaleString()} –$${high.toLocaleString()}`;
+        el('estTotalDisplay').textContent = `~$${low.toLocaleString()} – $${high.toLocaleString()}`;
       }
 
       el('estEventType').addEventListener('change', updateEstimator);
@@ -2369,4 +2386,88 @@
               </div>
               <div style="padding:1rem;">
                 <span style="font-size:0.6875rem;font-weight:700;color:var(--gold);text-transform:uppercase;">${catLabel}</span>
-                <h3 class="font-display" style="margin:0.2rem 0 0;font-size:1.35rem;font-weight:
+                <h3 class="font-display" style="margin:0.2rem 0 0;font-size:1.35rem;font-weight:600;color:var(--charcoal);">${titleText}</h3>
+                <p style="margin:0.3rem 0 0;font-size:0.78rem;line-height:1.5;color:var(--taupe);">${capText}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        el('galleryGrid').querySelectorAll('[data-gal-id]').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            const found = GALLERY_ITEMS.find((x) => x.id === tile.dataset.galId);
+            if (found) openLightbox(found);
+          });
+        });
+
+        // Estimator & booking dropdowns
+        const prevType = el('estEventType').value || 'wedding';
+        const prevTier = el('estTierSelect').value || 'signature';
+        const checkedAddons = Array.from(el('estAddonsList').querySelectorAll('input:checked')).map((i) => i.value);
+
+        const typeOptionsHtml = dict.celebrations
+          .map((c) => `<option value="${c.key}">${c.title}</option>`)
+          .join('');
+
+        el('estEventType').innerHTML = typeOptionsHtml;
+        el('estEventType').value = prevType;
+        el('bEventType').innerHTML = typeOptionsHtml;
+
+        el('estTierSelect').innerHTML = dict.tiers
+          .map((tr) => `<option value="${tr.id}">${tr.label}</option>`)
+          .join('');
+        el('estTierSelect').value = prevTier;
+
+        el('estAddonsList').innerHTML = dict.addons.map((ad) => `
+          <label class="addon-chip">
+            <input type="checkbox" value="${ad.id}" ${checkedAddons.includes(ad.id) ? 'checked' : ''} />
+            <span>${ad.label}</span>
+          </label>
+        `).join('');
+
+        el('estAddonsList').querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener('change', updateEstimator);
+        });
+
+        el('estTag').textContent = dict.estTag;
+        el('estTitle').textContent = dict.estTitle;
+        el('estDisclaimer').innerHTML = dict.estDisclaimer;
+        el('estTypeLabel').textContent = dict.estTypeLabel;
+        el('estTierLabel').textContent = dict.estTierLabel;
+        el('estGuestsLabel').textContent = dict.estGuestsLabel;
+        el('estAddonsLabel').textContent = dict.estAddonsLabel;
+        el('estResultBadge').textContent = dict.estResultBadge;
+        el('estResultLabel').textContent = dict.estResultLabel;
+        el('estResultNote').textContent = dict.estResultNote;
+        el('estBookBtnText').textContent = dict.estBookBtnText;
+        updateEstimator();
+
+        // Footer
+        el('footerDesc').textContent = dict.footerDesc;
+        el('footerContactHeading').textContent = dict.footerContactHeading;
+        el('footerBookingHeading').textContent = dict.footerBookingHeading;
+        el('footerBookingNote').textContent = dict.footerBookingNote;
+        el('footerBookBtn').textContent = dict.footerBookBtn;
+        el('footerCopy').innerHTML = `&copy; <span id="yearNow">${new Date().getFullYear()}</span> ${dict.footerCopy}`;
+
+        // Booking modal labels
+        el('bookBadge').textContent = dict.booking.badge;
+        el('bookTitle').textContent = dict.booking.title;
+        el('bookPricingNotice').textContent = dict.booking.notice;
+        el('bLabelName').textContent = dict.booking.nameLabel;
+        el('bLabelContact').textContent = dict.booking.contactLabel;
+        el('bLabelType').textContent = dict.booking.typeLabel;
+        el('bLabelDate').textContent = dict.booking.dateLabel;
+        el('bLabelNotes').textContent = dict.booking.notesLabel;
+        el('bSubmitBtn').textContent = dict.booking.submitBtn;
+        el('receiptBadge').textContent = dict.booking.receiptBadge;
+        el('receiptHeading').textContent = dict.booking.receiptHeading;
+        el('receiptFootnote').textContent = dict.booking.receiptFootnote;
+        el('receiptNewBtn').textContent = dict.booking.receiptNewBtn;
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
