@@ -1075,6 +1075,33 @@
       color: var(--taupe);
     }
 
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+
+    .social-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-gold);
+      color: var(--burgundy);
+      text-decoration: none;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .social-icon-link:hover {
+      background-color: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
     /* Modals */
     .modal-overlay {
       position: fixed;
@@ -1453,6 +1480,7 @@
         <p id="footerTagline" style="margin:0.35rem 0 0;color:var(--taupe);line-height:1.55;">
           Bespoke event design, scenography, and hospitality production across Armenia and destination venues.
         </p>
+        <div id="footerSocials" class="footer-socials" aria-label="Social media"></div>
       </div>
       <div style="min-width:0;">
         <p id="footerContactHeading" style="margin:0;font-weight:700;color:var(--charcoal);">Studio &amp; Inquiries</p>
@@ -1650,6 +1678,24 @@
       }
     ];
 
+    const SOCIAL_LINKS = [
+      {
+        id: 'instagram',
+        href: 'https://instagram.com/ateliervespera.am',
+        svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>'
+      },
+      {
+        id: 'telegram',
+        href: 'https://t.me/ateliervespera',
+        svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>'
+      },
+      {
+        id: 'facebook',
+        href: 'https://facebook.com/ateliervespera.am',
+        svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>'
+      }
+    ];
+
     const TRANSLATIONS = {
       en: {
         pageTitle: 'Atelier Vespera — Luxury Event Design & Production',
@@ -1756,6 +1802,11 @@
         estGuestsSuffix: 'guests (subject to final scope & venue quote).',
         estApplyBtnLabel: 'Use Estimate in Consultation Request',
         footerTagline: 'Bespoke event design, scenography, and hospitality production across Armenia and destination venues.',
+        footerSocials: {
+          instagram: 'Atelier Vespera on Instagram',
+          telegram: 'Atelier Vespera on Telegram',
+          facebook: 'Atelier Vespera on Facebook'
+        },
         footerContactHeading: 'Studio & Inquiries',
         footerLocation: '28 Sayat-Nova Ave, Yerevan · By Appointment',
         footerNoticeHeading: 'Planning Note',
@@ -1885,6 +1936,11 @@
         estGuestsSuffix: 'հյուրի համար (ճշգրտվում է քննարկումից հետո)։',
         estApplyBtnLabel: 'Կցել Հաշվարկը Հայտին',
         footerTagline: 'Միջոցառումների անհատական դիզայն, սցենոգրաֆիա և պրոդաքշն՝ Հայաստանում և արտերկրում։',
+        footerSocials: {
+          instagram: 'Atelier Vespera-ն Instagram-ում',
+          telegram: 'Atelier Vespera-ն Telegram-ում',
+          facebook: 'Atelier Vespera-ն Facebook-ում'
+        },
         footerContactHeading: 'Ստուդիա և Հարցումներ',
         footerLocation: 'Սայաթ-Նովայի պող․ 28, Երևան · Նախնական գրանցմամբ',
         footerNoticeHeading: 'Ծանուցում',
@@ -2014,6 +2070,11 @@
         estGuestsSuffix: 'гостей (уточняется после консультации).',
         estApplyBtnLabel: 'Перенести Расчёт в Заявку',
         footerTagline: 'Дизайн событий, сценография и продюсирование в Армении и за её пределами.',
+        footerSocials: {
+          instagram: 'Atelier Vespera в Instagram',
+          telegram: 'Atelier Vespera в Telegram',
+          facebook: 'Atelier Vespera в Facebook'
+        },
         footerContactHeading: 'Студия и Контакты',
         footerLocation: 'пр. Саят-Новы, 28, Ереван · По предварительной записи',
         footerNoticeHeading: 'Важная Информация',
@@ -2097,6 +2158,25 @@
         `
         )
         .join('');
+    }
+
+    function renderFooterSocials(t) {
+      const wrap = document.getElementById('footerSocials');
+      if (!wrap) return;
+      const labels = t.footerSocials || {};
+      wrap.innerHTML = SOCIAL_LINKS.map((item) => {
+        const label = labels[item.id] || item.id;
+        return `
+          <a
+            href="${item.href}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${label}"
+            title="${label}"
+            class="social-icon-link"
+          >${item.svg}</a>
+        `;
+      }).join('');
     }
 
     function renderSlideshow(t) {
@@ -2483,6 +2563,7 @@
       document.getElementById('bookingSubmitBtn').textContent = t.bookingSubmitBtn;
 
       document.getElementById('footerTagline').textContent = t.footerTagline;
+      renderFooterSocials(t);
       document.getElementById('footerContactHeading').textContent = t.footerContactHeading;
       document.getElementById('footerLocation').textContent = t.footerLocation;
       document.getElementById('footerNoticeHeading').textContent = t.footerNoticeHeading;
